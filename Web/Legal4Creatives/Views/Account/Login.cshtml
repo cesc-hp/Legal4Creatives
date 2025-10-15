@@ -1,0 +1,61 @@
+﻿@model LoginViewModel
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+<style>
+    .validation-summary-errors{
+        color:red;
+    }
+</style>
+<div class="login-main">
+    <div class="login-left wow bounceInLeft on-hover_img" style="background-image: url(/images/loginnew-color.jpg);">
+        <div class="login-logo">
+            <a asp-action="Index" asp-controller="Home" >
+                <img src="~/images/logo.png" alt="Legal 4 Creatives Logo" title="Legal 4 Creatives Logo">
+            </a>
+        </div>
+        <div class="login-left-content">
+            <h3><strong>Welcome Back</strong> Login To your account</h3>
+            <ul>
+                <li class="active"><a asp-action="Login" asp-controller="Account" title="Login Link">Login</a></li>
+                <li><a asp-action="SignUp" asp-controller="Registration" title="Sign up">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="login-right wow bounceInRight">
+        <div class="login-form">
+            <h3>Welcome back</h3>
+            <form asp-controller="Account" asp-action="Login" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-row">
+                    <label>Email address<em class="required text-danger">* </em></label>
+                    <input type="email" asp-for="Email" placeholder="Enter email address">
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-row">
+                    <label>Enter password<em class="required text-danger">* </em></label>
+                    <input type="password" asp-for="Password" placeholder="Enter Password">
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-row checkbox">
+                    <input asp-for="RememberMe" type="checkbox">
+                    <label asp-for="RememberMe">Remember me</label>
+                    <a asp-action="ForgotPassword" asp-controller="Account" title="Use to recover/reset forget password">Forgot Password?</a>
+                </div>
+                <div class="form-action">
+                    <input type="submit" value="Login">
+                </div>
+                </form>
+                <div class="or"><span>or</span></div>
+                <form method="post" asp-action="ExternalLoginGoogle" asp-route-returnUrl="@ViewData["ReturnUrl"]" asp-route-externalLoginprovider="Google">
+                    <div class="google-btn">
+                        <button type="submit" class="btn black"><div><img src="~/images/google-icon.png" alt="login using google account" title=""> Login with Google</div><span></span></button>
+                    </div>
+                </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

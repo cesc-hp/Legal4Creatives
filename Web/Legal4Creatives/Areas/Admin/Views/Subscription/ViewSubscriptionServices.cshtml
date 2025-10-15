@@ -1,0 +1,82 @@
+﻿@model SubscriptionServicesViewModel
+@{
+    ViewData["Title"] = "View Services";
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item"><a asp-controller="Subscription" asp-action="Index">Subscription Management</a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+            <form asp-controller="Subscription" asp-action="UpdateSubscriptionServices" method="post" id="subscriptionServiceForm">
+                <div class="clearfix"></div>
+                <input asp-for="Id" type="hidden" class="form-control" />
+                <input asp-for="SubscriptionId" type="hidden" class="form-control" />
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="SubscriptionName" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="SubscriptionName" class="form-control" readonly />
+                            <span asp-validation-for="SubscriptionName" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="NumberOfPhoneCalls" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="NumberOfPhoneCalls" class="form-control" />
+                            <span asp-validation-for="NumberOfPhoneCalls" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="NumberOfMins" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="NumberOfMins" class="form-control" />
+                            <span asp-validation-for="NumberOfMins" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="NumberOfContractReview" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="NumberOfContractReview" class="form-control" />
+                            <span asp-validation-for="NumberOfContractReview" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ln_solid"></div>
+                <div class="tile-footer">
+                    <button class="btn btn-primary btnSubscriptionService" type="button">Submit</button>
+                    <a class="btn btn-secondary btnSubscriptionCancel" asp-action="Index"><i class="fa fa-fw fa-lg fa-times-circle"></i>Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $(document).on("click", ".btnSubscriptionService", function () {
+            if ($("#subscriptionServiceForm").valid()) {
+                $(".btnSubscriptionService").attr("disabled", true);
+                $(".btnSubscriptionCancel").removeAttr('href');
+                $("#subscriptionServiceForm").submit();
+            }
+        });
+        fnActiveMenuLink('#subscription-menu');</script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+
+
+

@@ -1,0 +1,75 @@
+﻿@using Evince.Utility
+@{
+    ViewData["Title"] = "Service Management";
+}
+
+<div class="app-title">
+    <div>
+        <h1>
+            <i class="fa fa-list"></i> User Template Purchase Details
+        </h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb side">
+        <li class="breadcrumb-item">
+            <a asp-area="@AreaConstants.AdminArea" asp-controller="Dashboard" asp-action="Index" class="black"><i class="fa fa-home"></i></a>
+        </li>
+        <li class="breadcrumb-item active">
+            <a href="#">User Template Purchase Details</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div class="tile-body">
+                <div class="tile-title-w-btn">
+                    <h3 class="title"></h3>
+                    <p>
+                    </p>
+                </div>
+                <div class="table-responsive">
+                    <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+                    <table class="table table-hover table-bordered" id="UserTemplateDetailTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>User Email</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Purchased Service Name</th>
+                                <th width="10%" class="text-center">Action</th>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="UserEmail" placeholder="david@yahoo.com">
+                                </td>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="FirstName" placeholder="NDA">
+                                </td>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="LastName" placeholder="NDA">
+                                </td>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="ServiceName" placeholder="NDA">
+                                </td>
+                                <td class="text-center">
+                                    <a class="text-primary text-bold filter-submit"><i class="fa fa-search fa-lg"></i></a>&nbsp; | &nbsp;
+                                    <a class="text-primary text-bold filter-cancel"><i class="fa fa-times-rectangle fa-lg"></i></a>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/Admin/js/pages/userTemplateDetails.js"></script>
+    <script>
+        fnActiveMenuLink('#userTemplateDetail-menu');
+    </script>
+}

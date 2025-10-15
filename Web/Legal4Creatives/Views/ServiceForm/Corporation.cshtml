@@ -1,0 +1,451 @@
+﻿@model CorporationViewModel
+@using Evince.Utility
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <h1 class="h2 wow bounceInLeft">Corporation</h1>
+            <div class="wow bounceInRight">
+                <img src="~/images/docs.png" alt="profile image icon" title="profile image icon">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row--pad">
+    <div class="container">
+        <form asp-action="Corporation" asp-controller="ServiceForm" method="post" id="corporationFrm" enctype="multipart/form-data" onsubmit="return Validate(this);">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <input type="hidden" asp-for="UserId" value="@ViewBag.UserId" />
+            <input type="hidden" asp-for="UserServicePurchasedId" value="@ViewBag.UserServicePurchaseId" />
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Corporation</h6>
+                    </div>
+                    <div class="form-row-twocol">
+                        <label>Corporation Purpose Statement<em class="required text-danger">* </em></label>
+                        <label>The purpose of the corporation is to engage in any lawful act or activity for which a corporation may be organized under the General Corporation Law of California other than the banking business, the trust company business or the practice of a profession permitted to be incorporated by the California Corporations Code. </label>
+                        <div class="form-row wow bounceInRight">
+                            <input type="radio" value="1" asp-for="IsCorporationStatementConfirmed" id="purposeStatement" />&nbsp;&nbsp; Please accept to confirm Corporation Purpose Statement
+                        </div>
+                    </div>
+
+                    <div class="form-row-threecol">
+                        <label>Corporation Name<em class="required text-danger">* </em></label>
+                        <label>Note: The proposed name will appear on the record of California Secretary of State exactly as entered. The Corp Formation Online performs a preliminary name check for exact name matches.  Once submitted, a final name review determination will be performed.</label>
+                        <div class="form-row wow bounceInRight">
+                            <input type="text" asp-for="CorporationName" placeholder="eg - statement name" />
+                            <span asp-validation-for="CorporationName" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Business Address</h6>
+                    </div>
+                    <label>Initial Street Address</label>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Initial Street Address of Corporation <em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="IsaStreetAddress" placeholder="(Do not list a P.O Box)">
+                            <span asp-validation-for="IsaStreetAddress" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Country<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="IsaCountry" placeholder="eg - US">
+                            <span asp-validation-for="IsaCountry" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>City (no abbreviations)<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="IsaCity" placeholder="eg - Miami">
+                            <span asp-validation-for="IsaCity" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <label>Initial Mailing Address</label>
+                    <div class="form-row">
+                        <div class="form-row wow bounceInRight">
+                            <label>Is the Initial Mailing Address of the Corporation the same as the Initial Street Address?<em class="required text-danger">* </em></label>
+                            <label>If No, kindly fill Initial Mailing Address Below</label>
+                            <span><input type="radio" value="yes" name="isSameAddresRdBtn" />&nbsp;&nbsp;Yes</span>&nbsp;&nbsp;
+                            <span><input type="radio" value="no" name="isSameAddresRdBtn" />&nbsp;&nbsp;No</span>
+                        </div>
+                    </div>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Initial Street Address of Corporation<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="ImaStreetAddress" placeholder="(Do not list a P.O Box)">
+                            <span asp-validation-for="ImaStreetAddress" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Country<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="ImaCountry" placeholder="eg - US">
+                            <span asp-validation-for="ImaCountry" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>City (no abbreviations)<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="ImaCity" placeholder="eg - Miami">
+                            <span asp-validation-for="ImaCity" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Service of Process</h6>
+                    </div>
+                    <label>An Agent for Service of Process is responsible for accepting legal documents (e.g. service of process, lawsuits, other types of legal notices, etc.) on behalf of the LLC.</label>
+                    <div class="form-row-threecol">
+                        <label>Select either Individual OR California Registered Corporate Agent (1505).</label>
+                        <div class="form-row-threecol">
+                            <span><input type="radio" id="individual" value="@ServiceProcess.Individual" asp-for="CorportationTypeOfServiceProcess" />&nbsp;&nbsp;Individual</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                            <span><input type="radio" id="crca" value="@ServiceProcess.Agent" asp-for="CorportationTypeOfServiceProcess" />&nbsp;&nbsp;California Registered Corporate Agent (1505)</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row-threecol individualSection">
+                        <div class="form-row wow bounceInRight">
+                            <label>First Name and Last Name<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="IndividualFirstLastName" placeholder="eg - max">
+                            <span asp-validation-for="IndividualFirstLastName" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Street Address<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="IndividualStreetAddress" placeholder="eg - max street">
+                            <span asp-validation-for="IndividualStreetAddress" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>City<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="IndividualCity" placeholder="eg - Miami">
+                            <span asp-validation-for="IndividualCity" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>State<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="IndividualState" placeholder="eg - California">
+                            <span asp-validation-for="IndividualState" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Zip/Postal Code<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="IndividualZipPostalCode" placeholder="eg - 56858">
+                            <span asp-validation-for="IndividualZipPostalCode" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row-twocol crcaSection">
+                        <div class="form-row">
+                            <label>California Registered Corporate Agent (1505) information</label>
+                            <div class="form-row wow bounceInRight">
+                                <textarea asp-for="AgentInformation" rows="4" cols="80"></textarea>
+                                <span asp-validation-for="AgentInformation" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Shares and File Date</h6>
+                    </div>
+                    <label>Shares</label>
+                    <label>The total number of shares the corporation is authorized to issue.<em class="required text-danger">* </em></label>
+                    <label>Do not leave blank or enter zero (0). The corporation is authorized to issue only one class of shares of stock.</label>
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Enter the total number of shares the corporation is authorized to issue is<em class="required text-danger">* </em></label>
+                            <input type="number" asp-for="TotalNumberOfShares" placeholder="eg. 23" />
+                            <span asp-validation-for="TotalNumberOfShares" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <label>File Date</label>
+                    <label>The File Date will be the date the submission is received by the Secretary of State in fileable order.  The filing will become effective as of the date submitted. However, you may specify a Future File Date not to exceed 90 days in the future.</label>
+                    <label>Current Date (Most Common) - Document is immediately reviewed and filed.</label>
+                    <label>Future File Date - Document will be held and filed on future file date specified.</label>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Please select a filing date option</label>
+                            <select asp-for="FillingDateSelection" asp-items="@ViewBag.DateFillingSelectionList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="FillingDateSelection" class="text-danger"></span>
+                        </div>
+                        <div class="form-row futureFileDateSection input-group date" id="datetimepickerFutureFile">
+                            <label>Specify a Future file date</label>
+                            <input type="text" asp-for="FutureFileDate" id="dateTimeValueFutureFile" readonly placeholder="eg: 07/12/2021" />
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="FutureFileDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <label>Note: All submissions and file dates are subject to review and approval by the Secretary of State.</label>
+                </div>
+            </div>
+            <div class="tab--action tab--row  wow bounceInUp widthauto">
+                <input type="submit" class="btn black btnCorporationForm" value="Submit" />
+                <a href="javascript:void(0)"  class="btn black btnPreview" >Preview</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js"></script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script type="text/javascript">
+        // Prevent user from re navigating to the page after payment success
+        function preventBack() { window.history.forward(); }
+        setTimeout("preventBack()", 0);
+        window.onunload = function () { null };
+        $(document).ready(function () {
+            $(".individualSection").hide();
+            $(".crcaSection").hide();
+            $(".futureFileDateSection").hide();
+
+            $('#datetimepickerFutureFile').datepicker({
+                format: "mm/dd/yyyy",
+                ignoreReadonly: true,
+                useCurrent: false,
+                allowInputToggle: true,
+                startDate: '+1d',
+                endDate: '+90d',
+                autoclose: true
+            });
+
+
+            $("input[name='CorportationTypeOfServiceProcess']").click(function () {
+
+                if ($("#individual").prop("checked")) {
+                    $(".individualSection").show();
+                }
+                else {
+                    $(".individualSection").hide();
+                
+                }
+
+                if ($("#crca").prop("checked")) {
+                    $(".crcaSection").show();
+                }
+                else {
+                    $(".crcaSection").hide();
+                }
+            });
+
+        });
+
+        $("#datetimepickerFutureFile").on("changeDate", function (e) {
+            $('#dateTimeValueFutureFile').val();
+        });
+
+        $('input[type=radio][name=isSameAddresRdBtn]').change(function () {
+
+            if ($('input[name="isSameAddresRdBtn"]:checked').val() == "yes") {
+                $("#ImaStreetAddress").val($("#IsaStreetAddress").val());
+                $("#ImaCity").val($("#IsaCity").val());
+                $("#ImaCountry").val($("#IsaCountry").val());
+            }
+            else {
+                $("#ImaStreetAddress").val("");
+                $("#ImaCity").val("");
+                $("#ImaCountry").val("");
+            }
+        });
+
+
+        $("#FillingDateSelection").on("change", function () {
+            //Getting Value
+            if ($("#FillingDateSelection").val() == "") {
+                $(".futureFileDateSection").hide();
+                swal({
+                    title: "Invalid",
+                    text: "Please select date filling option",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            } else if ($("#FillingDateSelection").val() == 1) {
+                $(".futureFileDateSection").show();
+            }
+            else {
+                $("#FutureFileDate").rules('remove');
+                $(".futureFileDateSection").hide();
+            }
+        });
+
+        function Validate(oForm) {
+            // check if radio button is selected for mailing address
+            if ($("input[name='isSameAddresRdBtn']:checked").val() == undefined) {
+                swal({
+                    title: "Invalid",
+                    text: "Please choose Initial Mailing Address",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+
+            if ($("input[name='CorportationTypeOfServiceProcess']:checked").val() == undefined) {
+                swal({
+                    title: "Invalid",
+                    text: "Please select type of Service Process",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+
+            if ($("#individual").prop("checked")) {
+
+                if ($("#IndividualFirstLastName").val() == "") {
+                    swal({
+                        title: "Invalid",
+                        text: "First and Last Name is required.",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+
+                if ($("#IndividualStreetAddress").val() == "") {
+                    swal({
+                        title: "Invalid",
+                        text: "Street Address is required.",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+
+                if ($("#IndividualCity").val() == "") {
+                    swal({
+                        title: "Invalid",
+                        text: "City is required.",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+
+                if ($("#IndividualState").val() == "") {
+                    swal({
+                        title: "Invalid",
+                        text: "State is required.",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+                if ($("#IndividualZipPostalCode").val() == "") {
+                    swal({
+                        title: "Invalid",
+                        text: "Zip/Postal Code is required.",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+
+            }
+
+            if ($("#crca").prop("checked")) {
+                if ($("#AgentInformation").val() == "") {
+                    swal({
+                        title: "Invalid",
+                        text: "Information for California Registered Corporate Agent (1505) is required.",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+            }
+
+
+            if ($("input[name='IsCorporationStatementConfirmed']:checked").val() == undefined) {
+                swal({
+                    title: "Invalid",
+                    text: "Please accept to confirm Corporation Purpose Statement",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+
+            if ($("#FillingDateSelection").val() == "") {
+                swal({
+                    title: "Invalid",
+                    text: "Please select date filling option",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+
+            if ($("#FillingDateSelection").val() == 1) {
+                if ($('#dateTimeValueFutureFile').val() == '') {
+                    swal({
+                        title: "Invalid",
+                        text: "Please select Future File Date",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+            }
+
+
+            var totalShares = parseInt($("#TotalNumberOfShares").val());
+            if (totalShares === 0) {
+                swal({
+                    title: "Invalid",
+                    text: "Total Number of Shares will be greater than 0",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+
+
+            if ($('#corporationFrm').valid()) {
+                $(".btnCorporationForm").attr("disabled", true);
+            }
+
+            // if all goes good, submit the form
+            return true;
+        }
+
+        $(".btnPreview").click(function () {
+            var isFormVaild = $('#corporationFrm').valid();
+            var isValidatedFrom = Validate($('#corporationFrm'));
+            if (isFormVaild && isValidatedFrom) {
+                ///$(".btnPreview").attr("disabled", true);
+                $("#corporationFrm").prop("action", "CorporationPreview");
+                $("#corporationFrm").prop("target", "_blank");
+                $("#corporationFrm").submit();
+                $(".btnCorporationForm").attr("disabled", false);
+                $("#corporationFrm").prop("action", "corporation");
+                $("#corporationFrm").removeAttr("target");
+            }
+        });
+    </script>
+}

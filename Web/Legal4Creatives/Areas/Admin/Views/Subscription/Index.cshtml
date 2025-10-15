@@ -1,0 +1,83 @@
+﻿@using Evince.Utility
+@{
+    ViewData["Title"] = "Subscription Management";
+}
+
+<div class="app-title">
+    <div>
+        <h1>
+            <i class="fa fa-bell"></i> Subscriptions
+        </h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb side">
+        <li class="breadcrumb-item">
+            <a asp-area="@AreaConstants.AdminArea" asp-controller="Dashboard" asp-action="Index" class="black"><i class="fa fa-home"></i></a>
+        </li>
+        <li class="breadcrumb-item active">
+            <a href="#">Subscription Management</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div class="tile-body">
+                <div class="tile-title-w-btn">
+                    <h3 class="title"></h3>
+                    @*<p>
+                        <a asp-action="Add" class="btn btn-primary btn-flat"><i class="fa fa-lg fa-plus"></i> Add</a>
+                    </p>*@
+                </div>
+                <div class="table-responsive">
+                    <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+                    <table class="table table-hover table-bordered" id="SubscriptionDataTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Subscription Name</th>
+                                <th>Recurring Interval</th>
+                                <th>Amount</th>
+                                <th>Currency</th>
+                                <th>Status</th>
+                                <th width="9%">Action</th>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="SubscriptionName" placeholder="Subscription Name">
+                                </td>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="RecurringInterval" placeholder="Recurring Interval">
+                                </td>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="Amount" placeholder="Amount">
+                                </td>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="Currency" placeholder="Currency">
+                                </td>
+                                <td>
+                                    <select class="form-control form-filter input-sm" name="
+                                            Status" asp-items="@ViewBag.StatusList">
+                                        <option value="">--Select--</option>
+                                    </select>
+                                </td>
+                                <td class="text-center">
+                                    <a class="text-primary text-bold filter-submit"><i class="fa fa-search fa-lg"></i></a>&nbsp; | &nbsp;
+                                    <a class="text-primary text-bold filter-cancel"><i class="fa fa-times-rectangle fa-lg"></i></a>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/Admin/js/pages/subscription.js"></script>
+    <script>
+        fnActiveMenuLink('#subscription-menu');
+    </script>
+}

@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    @*<meta name="viewport" content="width=device-width, initial-scale=1.0" />*@
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <link rel="stylesheet" href="~/Admin/css/main.css" />
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="~/Admin/css/dataTables/datatables.min.css" rel="stylesheet" />
+    <link href="~/Admin/css/dataTables/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <link href="~/Admin/css/sweetalert.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Admin/css/site.css" />
+    <link rel="icon" href="~/portal/images/favicon.png" type="image/x-icon" sizes="64x64" />
+    @RenderSection("Styles", required: false)
+
+</head>
+<body class="app sidebar-mini sidenav-toggled">
+    <div id="pageloader" class="page-loader" align="center">
+        <div class="dual-ring centered"></div>
+    </div>
+    <!-- Navbar-->
+    <header class="app-header">
+        <!-- Sidebar toggle button--><a id="sidemenu" class="app-sidebar__toggle" href="#" data-toggle="sidebar" aria-label="Hide Sidebar"></a>
+        <a class="app-header__logo" href="/admin/dashboard"><img src="~/Admin/images/legal4creative_small_logo.png" alt="ECF" /></a>
+
+        <!-- Navbar Right Menu-->
+        @await Html.PartialAsync("_LoginPartial")
+    </header>
+    <!-- Sidebar menu-->
+    <div class="app-sidebar__overlay" data-toggle="sidebar"></div>
+    <partial name="_SidebarMenu" />
+    <main class="app-content">
+        @RenderBody()
+        <div class="bottom--bar text-right">
+            <p>© @System.DateTime.Now.Year Legal 4 Creatives. All Rights Reserved.</p>
+        </div>
+    </main>
+    <script src="~/Admin/js/jquery-3.3.1.min.js"></script>
+    <script src="~/Admin/js/popper.min.js"></script>
+    <script src="~/Admin/js/bootstrap.min.js"></script>
+    <script src="~/Admin/js/plugins/dataTables/datatables.min.js"></script>
+    <script src="~/Admin/js/plugins/dataTables/dataTables.bootstrap4.min.js"></script>
+    <script src="~/Admin/js/plugins/sweetalert.min.js"></script>
+    <script src="~/Admin/js/main.js"></script>
+    <script src="~/Admin/js/plugins/pace.min.js"></script>
+    <script src="~/Admin/js/site.js" asp-append-version="true"></script>
+    <script src="~/Admin/js/plugins/bootstrap-datepicker.min.js"></script>
+
+
+    <script>
+        $(document).ready(function () {
+            var result = localStorage.getItem('isopen');
+            if (result == null || result == "false") {
+                $(".sidebar-mini").addClass('sidenav-toggled');
+            }
+            if (result == "true") {
+                $(".sidebar-mini").removeClass('sidenav-toggled');
+            }
+        });
+
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

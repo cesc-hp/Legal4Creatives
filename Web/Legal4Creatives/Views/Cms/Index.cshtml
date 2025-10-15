@@ -1,0 +1,40 @@
+﻿@model CmsViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!--Banner starts here-->
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <div>
+                <h1 class="h2 wow bounceInLeft">@Model.Title</h1>
+                <p class="wow bounceInLeft">Last Update: @Model.LastUpdatedDateString</p>
+                <div class="read-more wow bounceInUp" data-wow-delay="400ms">
+                    @if (Model.Key == Evince.Utility.CMSKeyConstants.PrivacyPolicy)
+                    {
+                        <a href="#privacy" title=""><span>Read</span> <img src="~/images/read-arrow.png" alt="read arrow" title="read"></a>
+                    }
+                    else if (Model.Key == Evince.Utility.CMSKeyConstants.TermsAndConditions)
+                    {
+                        <a href="#terms" title=""><span>Read</span> <img src="~/images/read-arrow.png" alt="Read terms and conditions" title="Read terms and conditions"></a>
+                    }
+                </div>
+            </div>
+            <div class="wow bounceInRight">
+                @if (Model.Key == Evince.Utility.CMSKeyConstants.PrivacyPolicy)
+                {
+                    <img src="~/images/privacy-policy.png" alt="privacy policy" title="Privacy Policy">
+                }
+                else if (Model.Key == Evince.Utility.CMSKeyConstants.TermsAndConditions)
+                {
+                    <img src="~/images/terms-condition.png" alt="Terms & Conditions" title="Terms & Conditions">
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<!--Banner End here-->
+<!--CMS Section start  here-->
+
+@Html.Raw(Model.Content)

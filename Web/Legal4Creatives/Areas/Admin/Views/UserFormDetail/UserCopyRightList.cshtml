@@ -1,0 +1,70 @@
+﻿@model List<FormDataListViewModel>
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <form>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="tile">
+                            <div class="tile-body">
+                                <div class="tile-title-w-btn">
+                                    <h3 class="title"> User CopyRight Registration Applications</h3>
+                                    <p>@ViewBag.CurrentDateRange</p>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-bordered" id="copyRightRegistrationDataTable">
+                                        <thead>
+                                            <tr>
+                                                <th>User Email</th>
+                                                <th>Service Name</th>
+                                                <th>Application Status</th>
+                                                <th>Application Submitted On</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model)
+                                            {
+                                                <tr>
+                                                    <td>@item.UserEmail</td>
+                                                    <td>@item.ServiceName</td>
+                                                    <td>@item.ApplicationStatus</td>
+                                                    <td>@item.SubmittedOn</td>
+                                                    <td>
+                                                        <a asp-controller="UserFormDetail" asp-action="CopyRightRegistrationDetail" asp-route-Id="@item.Id">
+                                                            <b>Click to View Application Detail</b>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $('#copyRightRegistrationDataTable').DataTable({
+        });
+
+        fnActiveMenuLink('#userFormDetail-menu');</script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

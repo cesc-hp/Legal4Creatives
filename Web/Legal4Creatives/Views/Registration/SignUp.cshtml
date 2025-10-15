@@ -1,0 +1,184 @@
+﻿@model SignUpViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+<style type="text/css">
+    /*  ul.ui-autocomplete {
+        color: #555C62 !important;
+        border-radius: 5px;
+        font-family: 'TT Norms Pro',sans-serif;
+    }*/
+    .validation-summary-errors {
+        color: red;
+    }
+</style>
+<div class="login-main signup">
+    <div class="login-left wow bounceInLeft on-hover_img" style="background-image: url(/images/signup-color.jpg);">
+        <div class="login-logo">
+            <a asp-action="Index" asp-controller="Home">
+                <img src="/images/logo.png" alt="Legal 4 creatives Logo" title="Legal 4 creatives Logo">
+            </a>
+        </div>
+        <div class="login-left-content">
+            <h3><strong>New User?</strong> Create Your Account</h3>
+            <ul>
+                <li><a asp-action="Login" asp-controller="Account" title="Login Legal 4 Creatives">Login</a></li>
+                <li class="active"><a asp-action="SignUp" asp-controller="Registration" title="Sign up">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="login-right wow bounceInRight">
+        <div class="login-form">
+            <h3>Create Your Account</h3>
+            <form asp-controller="Registration" asp-action="SignUp" method="post" id="SignUpForm" enctype="multipart/form-data">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <input type="hidden" asp-for="Id" />
+                <div class="form-row-twocol">
+                    <div class="form-row">
+                        <label>First Name<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="FirstName" placeholder="Enter first name">
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="form-row">
+                        <label>Last Name<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="LastName" placeholder="Enter last name">
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row-twocol">
+                    <div class="form-row">
+                        <label>Email Address<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="Email" placeholder="Enter email address">
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone Number<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="PhoneNumber" placeholder="Enter phone number">
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row-twocol">
+                    <div class="form-row">
+                        <label>Password<em class="required text-danger">* </em></label>
+                        <input type="password" asp-for="Password" placeholder="Enter password">
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="form-row">
+                        <label>Confirm Password<em class="required text-danger">* </em></label>
+                        <input type="password" asp-for="ConfirmPassword" placeholder="Confirm password">
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row-twocol">
+                    <div class="form-row">
+                        <label>Country<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="Country" value="United States" placeholder="Enter country" readonly>
+                        <span asp-validation-for="Country" class="text-danger"></span>
+                    </div>
+                    <div class="form-row">
+                        <label>State<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="State" placeholder="Enter state">
+                        <span asp-validation-for="State" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label>City<em class="required text-danger">* </em></label>
+                    <input type="text" asp-for="City" placeholder="Enter city">
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
+                <div class="form-row checkbox">
+                    <input type="checkbox" asp-for="IsTermsAccepted">
+                    <label asp-for="IsTermsAccepted"><a target="_blank" asp-action="Index" asp-controller="Cms" asp-route-key="@Evince.Utility.CMSKeyConstants.TermsAndConditions">I agree to terms & conditions</a><em class="required text-danger">* </em></label>
+                </div>
+                <div class="form-action">
+                    <input type="submit" class="btnSignUp" value="Sign up">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    @*<script src="https://code.jquery.com/jquery-1.12.4.js"></script>*@
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        $(() => {
+            // set us phone number masking
+            $('#PhoneNumber').mask('(000) 000-0000');
+
+            $("#State").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/registration/AutoLoadState",
+                        type: "POST",
+                        dataType: "json",
+                        data: { stateName: request.term },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                // console.log(data);
+                                return { label: item, value: item }
+                            }));
+                        }
+                    })
+                }
+            });
+
+            $("#City").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/registration/AutoLoadCity",
+                        type: "POST",
+                        dataType: "json",
+                        data: { cityName: request.term, stateName: $("#State").val() },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item, value: item }
+                            }));
+                        }
+                    })
+                }
+            });
+
+        });
+
+        // form validate
+        $(document).on("click", ".btnSignUp", function () {
+
+            if ($('#SignUpForm').valid()) {
+                // check if state and city is in complete lower and upper case
+                if ($("#State").val() != "") {
+
+                    if ($("#State").val().toUpperCase() === $("#State").val() || $("#State").val().toLowerCase() === $("#State").val()) {
+                        swal("warning", "Invalid State Selection check again", "warning");
+                        return false;
+                    }
+                }
+
+                if ($("#City").val() != "") {
+                    if ($("#City").val().toUpperCase() === $("#City").val() || $("#City").val().toLowerCase() === $("#City").val()) {
+                        swal("warning", "Invalid City Selection check again", "warning");
+                        return false;
+                    }
+                }
+
+                if ($("#IsTermsAccepted").is(":checked")) {
+                }
+                else {
+                    swal("warning", "Please select terms and conditions", "warning");
+                    return false;
+                }
+                // submit form
+                $('#SignUpForm').submit();
+                $(".btnSignUp").attr("disabled", true);
+            }
+            else {
+                return false;
+            }
+        });
+
+    </script>
+
+}

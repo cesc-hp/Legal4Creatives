@@ -1,0 +1,497 @@
+﻿@model UserSubscriptionServiceViewModel
+@using Evince.Utility
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentSubscriptionName = (string)ViewBag.CurrentSubscriptionPlanName;
+}
+<style>
+    #snackbar {
+        visibility: hidden;
+        min-width: 250px;
+        margin-left: -125px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 2px;
+        padding: 16px;
+        position: fixed;
+        z-index: 1;
+        left: 50%;
+        bottom: 30px;
+        font-size: 17px;
+        margin-left: 0;
+        transform: translateX(-50%);
+        -webkit-transform: translateX(-50%);
+        -moz-transform: translateX(-50%);
+    }
+
+        #snackbar.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+
+    @@-webkit-keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 30px;
+            opacity: 1;
+        }
+    }
+
+    @@keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 30px;
+            opacity: 1;
+        }
+    }
+</style>
+<div class="plan--section row--pad blackBg">
+    <div class="container">
+        <div class="title-style wow bounceInUp">
+            <h2>Choose Your Subscription Plan</h2>
+        </div>
+        <div class="plan--listing">
+            <ul class="d-flex flex-row flex-wrap">
+                <li class="wow bounceInLeft parentbtn">
+                    <div class="top">
+
+                    </div>
+                    <div class="middle">
+                        <ul class="calcHeight">
+                            <li class='src' data-match-height="groupName1">Phone Calls w/ Attorney</li>
+                            <li class='src' data-match-height="groupName2">Review of Contract</li>
+                            <li class='src' data-match-height="groupName3">Low cost membership that delivers high value</li>
+                            <li class='src' data-match-height="groupName4">Free live monthly tutorial</li>
+                            <li class='src' data-match-height="groupName5">Access to legal glossary for quick and easy descriptions</li>
+                            <li class='src' data-match-height="groupName6">Unlimited downloads of workshop documents and checklists</li>
+                            <li class='src' data-match-height="groupName7">Monthly membership fees roll over for additional legal services</li>
+                            <li class='src' data-match-height="groupName8">Subscription include 20% discount for à la carte services</li>
+                        </ul>
+                    </div>
+                    <div class="bottom">
+
+                    </div>
+                </li>
+                @foreach (var subscriptionItem in Model.subscriptionDataListViewModel.subscriptionDataModelList)
+                {
+                    <input type="hidden" id="productId_@subscriptionItem.SubscriptionName" value="@subscriptionItem.ProductId" />
+                    <input type="hidden" id="price_@subscriptionItem.SubscriptionName" value="@subscriptionItem.SubscriptionPrice" />
+                    <li id="@subscriptionItem.SubscriptionName" class="wow bounceInRight parentbtn" data-wow-delay="400ms">
+                        <div class="top">
+                            <h6>@subscriptionItem.SubscriptionName</h6>
+                            <h3>$@subscriptionItem.SubscriptionPrice <span>/Month</span></h3>
+                        </div>
+                        <div class="middle">
+                            <ul class="listIcon">
+                                @if (subscriptionItem.NumberOfPhoneCalls.ToLower() == "one")
+                                {
+                                    <li class="desc" data-target="Phone Calls w/ Attorney" data-match-height="groupName1"><i class="fas fa-check"></i> @subscriptionItem.NumberOfPhoneCalls @subscriptionItem.NumberOfMins min call</li>
+                                }
+                                else
+                                {
+                                    <li class="desc" data-target="Phone Calls w/ Attorney" data-match-height="groupName1"><i class="fas fa-check"></i> @subscriptionItem.NumberOfPhoneCalls @subscriptionItem.NumberOfMins min calls</li>
+                                }
+                                <li class="desc" data-target="Review of Contract" data-match-height="groupName2"><i class="fas fa-check"></i> Up to @subscriptionItem.NumberOfContractReview Pages </li>
+                                <li class="desc" data-target="Low cost membership that delivers high value" data-match-height="groupName3"><i class="fas fa-check"></i></li>
+                                <li class="desc" data-target="Free live monthly tutorial" data-match-height="groupName4"><i class="fas fa-check"></i></li>
+                                <li class="desc" data-target="Access to legal glossary for quick and easy descriptions" data-match-height="groupName5"><i class="fas fa-check"></i></li>
+                                <li class="desc" data-target="Unlimited downloads of workshop documents and checklists" data-match-height="groupName6"><i class="fas fa-check"></i></li>
+                                <li class="desc" data-target="Monthly membership fees roll over for additional legal services" data-match-height="groupName7"><i class="fas fa-check"></i></li>
+                                <li class="desc" data-target="Subscription include 20% discount for à la carte services" data-match-height="groupName8"><i class="fas fa-check"></i></li>
+                            </ul>
+                        </div>
+                        @if (subscriptionItem.IsSubscriptionAlreadyPurchased)
+                        {
+                            <div class="bottom">
+                                <a href="#" class="btn"><div>Current Plan</div><span></span></a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="bottom">
+                                <a href="#" class="btn"><div>Add to cart</div><span></span></a>
+                            </div>
+                        }
+
+                    </li>
+                }
+            </ul>
+        </div>
+        <div id="snackbar">This subscription has been added to your cart! Scroll below to see our à la carte services.</div>
+    </div>
+</div>
+
+<!--Explore Services Start here-->
+
+<div class="explore--service row--pad">
+    <div class="container">
+        <h2 class="wow bounceInUp">À La Carte Services</h2>
+        <form asp-action="SubscriptionServiceCheckout" asp-controller="UserSubscription" method="post" id="subscriptionServiceForm">
+            @if (currentSubscriptionName != "false")
+            {
+                <input asp-for="UserCurrentSubscriptionPlanNameIfAvailable" type="hidden" value="@currentSubscriptionName" />
+                <input asp-for="UserSelectedSubscriptionPlanName" type="hidden" value="" />
+                <input asp-for="SubscriptionPrice" type="hidden" />
+            }
+            else
+            {
+                <input asp-for="UserCurrentSubscriptionPlanNameIfAvailable" type="hidden" value="@currentSubscriptionName" />
+                <input asp-for="UserSelectedSubscriptionPlanName" type="hidden" />
+                <input asp-for="SubscriptionPrice" type="hidden" />
+            }
+            <input asp-for="ProductId" type="hidden" />
+
+            <div class="explore-acc">
+                @{
+                    int i = 0;
+                    int dOrder = 1;
+                    foreach (var item in Model.CarteServiceDetailList.OrderBy(x => x.IndustryDisplayOrder).GroupBy(x => x.IndustryName))
+                    {
+
+                        <div class="accordian" id="displayOrder_@dOrder">
+                            <h5 class="wow bounceInUp h6">@item.Key<span></span></h5>
+                            <div class="accordian-content">
+                                <div class="acc-box-main">
+                                    @foreach (CarteServiceViewModel data in item)
+                                    {
+                                        @if (data.IsServiceAlreadyPurchased)
+                                        {
+                                            <div class="box wow bounceInLeft disabled">
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].Id, new { @id = "Id_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].ServiceName, new { @id = "ServiceName_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].Price, new { @id = "Price_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IndustryId, new { @id = "IndustryId_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IndustryName, new { @id = "IndustryName_" + i })
+                                                @Html.CheckBoxFor(x => x.CarteServiceDetailList[i].IsServiceSelected, new { @id = "IsServiceSelected_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IsServiceAlreadyPurchased, new { @id = "IsServiceAlreadyPurchased_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IsPaidService, new { @id = "IsPaidService_" + i })
+                                                <label for="IsServiceSelected_@i">
+                                                    <div class="title">
+                                                        <h6>@data.ServiceName</h6>
+                                                        <div class="icon">
+                                                            <img src="~/images/recording-agreements.png" alt="" title="">
+                                                        </div>
+                                                    </div>
+                                                    <div class="text">
+                                                        @*<p>Lorem ipsum dolor quam a massa volutpat consequat.</p>*@
+                                                        <a target="_blank" asp-action="GetServiceDescription" asp-controller="UserService" asp-route-serviceId="@data.Id">Click to view description</a>
+                                                        @if (data.IsPaidService == (short)IsPaidService.True)
+                                                        {
+                                                            @if (string.IsNullOrEmpty(data.AlternatePriceText))
+                                                            {
+                                                                <span>$@data.Price</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span>$@data.Price @data.AlternatePriceText</span>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Free</span>
+                                                        }
+                                                    </div>
+                                                    <div class="select">
+                                                        Purchased
+                                                        <span></span>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="box wow bounceInLeft ">
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].Id, new { @id = "Id_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].ServiceName, new { @id = "ServiceName_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].Price, new { @id = "Price_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IndustryId, new { @id = "IndustryId_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IndustryName, new { @id = "IndustryName_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IsPaidService, new { @id = "IsPaidService_" + i })
+                                                @Html.CheckBoxFor(x => x.CarteServiceDetailList[i].IsServiceSelected, new { @id = "IsServiceSelected_" + i })
+
+                                                <label for="IsServiceSelected_@i">
+                                                    <div class="title">
+                                                        <h6>@data.ServiceName</h6>
+                                                        <div class="icon">
+                                                            <img src="~/images/recording-agreements.png" alt="" title="">
+                                                        </div>
+                                                    </div>
+                                                    <div class="text">
+                                                        @*<p>Lorem ipsum dolor quam a massa volutpat consequat.</p>*@
+                                                        <a target="_blank" asp-action="GetServiceDescription" asp-controller="UserService" asp-route-serviceId="@data.Id">Click to view description</a>
+                                                        @if (data.IsPaidService == (short)IsPaidService.True)
+                                                        {
+                                                            @if (string.IsNullOrEmpty(data.AlternatePriceText))
+                                                            {
+                                                                <span>$@data.Price</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span>$@data.Price @data.AlternatePriceText</span>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Free</span>
+                                                        }
+                                                    </div>
+                                                    <div class="select">
+                                                        Select now
+                                                        <span></span>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                        }
+                                        i++;
+                                    }
+
+                                </div>
+
+                            </div>
+                        </div>
+                        dOrder++;
+                    }
+
+                }
+            </div>
+
+            <div class="text-center acc-btn wow bounceInUp">
+                <input title="Proceed to checkout" id="subscriptionServiceCheckoutBtn" type="button" class="btn blackbg" value="Proceed To Checkout" />
+            </div>
+        </form>
+    </div>
+</div>
+<div id="modalDisclaimer">
+    <div class="modalPopup">
+        <div class="modalContent">
+            <h2>Disclaimer</h2>
+            <p>The materials available on this website may not constitute complete legal documents if you do not fill out all the bracketed areas as instructed. You should consult with an attorney to obtain advice with respect to any particular issue or problem. Use of and access to this website or any of the e-mail links contained within the site do not create an attorney-client relationship between an attorney and the user or browser. The opinions expressed at or through this site are the opinions of the individual author and may not reflect the opinions of the firm or any individual attorney.</p>
+            <button class="btn black" id="agreeButton"><div>I Agree</div><span></span></button>
+        </div>
+    </div>
+</div>
+<!--Explore Services End here-->
+
+@section Scripts{
+    <script src="https://unpkg.com/sweetalert2@7.1.1/dist/sweetalert2.all.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            window.onload = function () {
+                document.getElementById('agreeButton').onclick = function () {
+                    document.getElementById('modalDisclaimer').style.display = 'none'
+                };
+            };
+
+            // add active class to display order 1
+            $("#displayOrder_1").addClass("active");
+
+            // add class current to the navigation
+            $("#servicesNav").addClass("current");
+            // add class subscription on body
+            $("body").addClass("subscription");
+
+            $('.accordian > h5').click(function () {
+                setTimeout(() => {
+                    $('body, html').animate({
+                        scrollTop: $(this).offset().top
+                    }, 500)
+                }, 500)
+
+                $(this).parent('div').toggleClass('active');
+                $(this).parent('div').siblings().removeClass('active');
+                $(this).next('div').slideToggle();
+                $(this).parent('div').siblings().find('.accordian-content').slideUp();
+            });
+
+            var currentSubscriptionName = "@currentSubscriptionName";
+            //console.log(currentSubscriptionName);
+            if (currentSubscriptionName != "false") {
+                $("#" + currentSubscriptionName).addClass("active");
+            }
+
+            $('.plan--section .plan--listing > ul > li a.btn').click(function () {
+               var btnData =  $(this).parents("li").toggleClass('active');
+                $(this).parents("li").siblings().removeClass('active');
+                // set subscription name
+                if (currentSubscriptionName != $("#UserSelectedSubscriptionPlanName").val()) {
+                    var x = document.getElementById("snackbar");
+                    x.className = "show";
+                    setTimeout(function () { x.className = x.className.replace("show", ""); }, 5000);
+                }
+                $("#UserSelectedSubscriptionPlanName").val(btnData.attr("id"));
+                $("#SubscriptionPrice").val($("#price_" + btnData.attr("id")).val());
+                $("#ProductId").val($("#productId_" + btnData.attr("id")).val());
+                console.log($("#ProductId").val());
+            });
+
+            $('.plan--section .plan--listing > ul > li').click(function () {
+                debugger
+               var liData =  $(this).toggleClass('active');
+                $(this).siblings().removeClass('active');
+                if (currentSubscriptionName != $("#UserSelectedSubscriptionPlanName").val()) {
+                    var x = document.getElementById("snackbar");
+                    x.className = "show";
+                    setTimeout(function () { x.className = x.className.replace("show", ""); }, 5000);
+                }
+                $("#UserSelectedSubscriptionPlanName").val(liData.attr("id"));
+                $("#SubscriptionPrice").val($("#price_" + liData.attr("id")).val());
+                $("#ProductId").val($("#productId_" + liData.attr("id")).val());
+                console.log($("#ProductId").val());
+            });
+
+
+            $("#subscriptionServiceCheckoutBtn").click(function () {
+                var isUserAuth = "@User.Identity.IsAuthenticated";
+                //console.log(currentSubscriptionName);
+                //console.log($("#UserSelectedSubscriptionPlanName").val());
+                if (isUserAuth == "True") {
+                    if ($("#subscriptionServiceForm input:checkbox:checked").length > 0) {
+                        // any one is checked
+                        if (currentSubscriptionName != "false" && $("#UserSelectedSubscriptionPlanName").val() != '') {
+
+                            if (currentSubscriptionName != $("#UserSelectedSubscriptionPlanName").val()) {
+                                swal({
+                                    title: "Current Subscription?",
+                                    text: "Selecting another subscription will cancel your current subscription, Do you want to Proceed with selected subscription",
+                                    type: "warning",
+                                    showCancelButton: true,
+                                    confirmButtonColor: "black",
+                                    confirmButtonText: "Yes, Proceed",
+                                }).then(function (result) {
+                                    if (result.value) {
+                                        $("#subscriptionServiceForm").submit();
+                                    }
+                                    else {
+                                        return false;
+                                    }
+                                });
+                            }
+                            else {
+                                $("#subscriptionServiceForm").submit();
+                            }
+                        }
+                        else {
+                            $("#subscriptionServiceForm").submit();
+                        }
+                    }
+                    else {
+                        // no one has selected any service
+                        if ($("#UserSelectedSubscriptionPlanName").val() ==  currentSubscriptionName) {
+                            swal({
+                                title: "Invalid",
+                                text: "Invalid Selection, you can't select your current subscription plan",
+                                type: "warning",
+                                confirmButtonColor: "black",
+                                confirmButtonText: "Ok",
+                            });
+                            return false;
+                        }
+                        else if ($("#UserSelectedSubscriptionPlanName").val() == '' && currentSubscriptionName == "false") {
+                            swal({
+                                title: "Invalid",
+                                text: "Please select any service or subscription to proceed checkout",
+                                type: "warning",
+                                confirmButtonColor: "black",
+                                confirmButtonText: "Ok",
+                            });
+                            return false;
+                        }
+                        else if (currentSubscriptionName != "false" && $("#UserSelectedSubscriptionPlanName").val() == '') {
+                            swal({
+                                title: "Invalid",
+                                text: "Please select any service to proceed checkout",
+                                type: "warning",
+                                confirmButtonColor: "black",
+                                confirmButtonText: "Ok",
+                            });
+                            return false;
+                        } else if (currentSubscriptionName == $("#UserSelectedSubscriptionPlanName").val()) {
+                            swal({
+                                title: "Invalid",
+                                text: "Please select any service to proceed checkout",
+                                type: "warning",
+                                confirmButtonColor: "black",
+                                confirmButtonText: "Ok",
+                            });
+                            return false;
+                        }
+                        else {
+                            // submit the form.
+                            if (currentSubscriptionName != "false" && $("#UserSelectedSubscriptionPlanName").val() != '') {
+                                if (currentSubscriptionName != $("#UserSelectedSubscriptionPlanName").val()) {
+                                    swal({
+                                        title: "Changing Current Plan?",
+                                        text: "Selecting another subscription will cancel your current subscription, Do you want to Proceed with selected subscription",
+                                        type: "warning",
+                                        showCancelButton: true,
+                                        confirmButtonColor: "black",
+                                        confirmButtonText: "Yes, Proceed",
+                                    }).then(function (result) {
+                                        if (result.value) {
+                                            $("#subscriptionServiceForm").submit();
+                                        }
+                                        else {
+                                            return false;
+                                        }
+                                    });
+                                }
+                            }
+                            else {
+                                $("#subscriptionServiceForm").submit();
+                            }
+                        }
+                    }
+                }
+                else {
+                    swal({
+                        title: "Invalid",
+                        text: "Please Login to Proceed Checkout",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+
+            });
+            // document ready end here
+            matchHeight.init();
+        });
+
+        var matchHeight = function () {
+            function init() {
+                eventListeners();
+                 matchHeightFn();
+            }
+            function eventListeners() {
+                $(window).on('resize', function () {
+                    matchHeightFn();
+                });
+            }
+            return {
+                init: init
+            };
+        }();
+
+        function matchHeightFn() {
+            $('[data-match-height]').css('min-height', 'auto');
+            $('.src[data-match-height]').each(function () {
+                $('.desc[data-match-height="' + jQuery(this).data('match-height') + '"]').css('min-height', jQuery(this).outerHeight());
+                jQuery(this).css('min-height', jQuery(this).outerHeight());
+            });
+        };
+    </script>
+    <!--scripts ends here-->
+}

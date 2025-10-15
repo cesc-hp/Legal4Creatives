@@ -1,0 +1,110 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Legal4Creatives.Model.Identity
+@using Evince.FileUploader
+@using Evince.Utility
+@inject UserManager<ApplicationUser> UserManager
+@inject IFileUploader fileUploader
+@{
+    string userName = string.Empty;
+    var profileImage = "/Admin/images/Deafult-Profile-Pitcher.png";
+    if (User.Identity.IsAuthenticated)
+    {
+        ApplicationUser AppUser = UserManager.FindByEmailAsync(User.Identity.Name).Result;
+        userName = AppUser.FirstName + " " + AppUser.LastName;
+
+        if (!string.IsNullOrEmpty(AppUser.ProfileImage))
+        {
+
+            // get Admin Profile Image Path
+            profileImage = fileUploader.GetFileUrl(AppUser.ProfileImage);
+        }
+    }
+}
+
+@if (User.Identity.IsAuthenticated)
+{
+    <aside class="app-sidebar">
+        <div class="app-sidebar__user">
+            <img class="app-sidebar__user-avatar" src="@profileImage" alt="User Image" style="height:48px; width:48px;">
+            <div>
+                <p class="app-sidebar__user-name">@userName</p>
+                <p class="app-sidebar__user-designation">Administrator</p>
+            </div>
+        </div>
+        <ul class="app-menu">
+            <li id="dashboard-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-action="Index" asp-controller="Dashboard">
+                    <i class="app-menu__icon fa fa-dashboard"></i>
+                    <span class="app-menu__label">Dashboard</span>
+                </a>
+            </li>
+
+            <li class="treeview" id="user-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="User" asp-action="Index">
+                    <i class="app-menu__icon fa fa-user"></i>
+                    <span class="app-menu__label">User Management</span>
+                </a>
+            </li>
+            <li class="treeview" id="cms-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="Cms" asp-action="Index">
+                    <i class="app-menu__icon fa fa-list"></i>
+                    <span class="app-menu__label">CMS</span>
+                </a>
+            </li>
+            <li id="email-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="EmailTemplate" asp-action="Index">
+                    <i class="app-menu__icon fa fa-envelope"></i>
+                    <span class="app-menu__label">Email Management</span>
+                </a>
+            </li>
+            <li id="newsletter-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="NewsLetter" asp-action="Index">
+                    <i class="app-menu__icon fa fa-envelope-open"></i>
+                    <span class="app-menu__label">Newsletter Subscription</span>
+                </a>
+            </li>
+            <li id="subscription-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="Subscription" asp-action="Index">
+                    <i class="app-menu__icon fa fa-bell"></i>
+                    <span class="app-menu__label">Subscription Management</span>
+                </a>
+            </li>
+            <li id="userSubscription-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="UserSubscriptionDetail" asp-action="Index">
+                    <i class="app-menu__icon fa fa-bell"></i>
+                    <span class="app-menu__label">User Subscription Details</span>
+                </a>
+            </li>
+            <li id="userTemplateDetail-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="UserServiceDetail" asp-action="Index">
+                    <i class="app-menu__icon fa fa-bell"></i>
+                    <span class="app-menu__label">User Template Service Details</span>
+                </a>
+            </li>
+            <li id="userFormDetail-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="UserFormDetail" asp-action="Index">
+                    <i class="app-menu__icon fa fa-bell"></i>
+                    <span class="app-menu__label">User Form Service Details</span>
+                </a>
+            </li>
+            <li id="industry-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="Industry" asp-action="Index">
+                    <i class="app-menu__icon fa fa-bell"></i>
+                    <span class="app-menu__label">Industry Management</span>
+                </a>
+            </li>
+            <li id="service-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="Service" asp-action="Index">
+                    <i class="app-menu__icon fa fa-bell"></i>
+                    <span class="app-menu__label">Service Management</span>
+                </a>
+            </li>
+            <li id="faq-menu">
+                <a class="app-menu__item" asp-area="@AreaConstants.AdminArea" asp-controller="Faq" asp-action="Index">
+                    <i class="app-menu__icon fa fa-question-circle "></i>
+                    <span class="app-menu__label">FAQ</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+}

@@ -1,0 +1,15 @@
+﻿@using Evince.Utility
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LoginLayout.cshtml";
+}
+
+<div class="login-box forgotpassword-box">
+    <h3 class="login-head">
+        <i class="fa fa-lg fa-fw  fa-hourglass-end"></i>Your Link has expired.
+    </h3>
+    <div class="form-group">
+        <label class="control-label">
+            <p>Please <a asp-action="ForgotPassword" asp-controller="Account" asp-area="@AreaConstants.AdminArea">click here for new reset password link</a></p>
+        </label>
+    </div>
+</div>

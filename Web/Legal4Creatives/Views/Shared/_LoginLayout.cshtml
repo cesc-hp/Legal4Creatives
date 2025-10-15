@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Legal 4 Creatives</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0" />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="keywords" content="Legal 4 Creatives">
+    <meta name="description" content="This is the login layout page of Legal 4 Creatives">
+    <link rel="shortcut icon" href="~/images/favicon/favicon.png" type="image/x-icon">
+    <link rel="icon" href="~/images/favicon/favicon.png" type="image/x-icon">
+    <!--Fonts Awesome starts-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" />
+    <!--Fonts Awesome End-->
+    <!--Google Fonts starts-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!--Google End starts-->
+    <!--css styles starts-->
+    <link rel="stylesheet" type="text/css" href="~/css/rs6.css">
+    <link rel="stylesheet" type="text/css" href="~/css/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="~/css/slick.css">
+    <link rel="stylesheet" type="text/css" href="~/css/style.css">
+    <link rel="stylesheet" type="text/css" href="~/css/responsive.css">
+    <link href="~/css/sweetalert.css" rel="stylesheet" />
+    <!--css styles ends-->
+    <script src="~/js/jquery-min.js"></script>
+</head>
+<body>
+    @RenderBody()
+    <!--scripts starts here-->
+
+    <script type="text/javascript" src="~/js/rbtools.min.js"></script>
+    <script type="text/javascript" src="~/js/rs6.min.js"></script>
+    <script type="text/javascript" src="~/js/wow.min.js"></script>
+    <script type="text/javascript" src="~/js/slick.min.js"></script>
+    <script type="text/javascript" src="~/js/general.js"></script>
+    <script src="~/js/sweetalert.min.js"></script>
+    <script type="text/javascript">
+
+        $(window).on('load resize', function () {
+            var winheight = $(window).height();
+            var formHeight = $('.login-main .login-right .login-form').outerHeight();
+            if (formHeight > winheight) {
+                $('.login-main .login-right').addClass('align-items-start');
+            } else {
+                $('.login-main .login-right').removeClass('align-items-start');
+            }
+        });
+
+    </script>
+    <!--scripts ends here-->
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

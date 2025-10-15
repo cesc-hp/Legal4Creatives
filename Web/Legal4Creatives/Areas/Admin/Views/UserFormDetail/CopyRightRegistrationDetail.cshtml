@@ -1,0 +1,210 @@
+﻿@model CopyRightRegistrationDetailViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div> 
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <form>
+                <label>We want to make sure that your work is eligible for copyright protection. In general, a copyright can protect original creative works, such as books, songs, photographs, and computer programs.</label>
+                <label>If your work falls into one of the following categories, it does not qualify for copyright protection:</label>
+                <ul style="list-style-type:disc;">
+                    <li>Titles, names, short phrases and slogans</li>
+                    <li>Ideas and concepts that are not expressed in a tangible work</li>
+                    <li>Blank forms</li>
+                    <li>Works that have not been written down or recorded</li>
+                    <li>Works to which you have not contributed anything original or creative</li>
+                    <li>Useful articles</li>
+                </ul>
+                <br />
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Title of work to be Registered</label>
+                            <input asp-for="TitleOfWork" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Any previous or alternative titles</label>
+                            <input asp-for="PreviousOrAlternateTitle" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Nature of Work</label>
+                            <select asp-for="NatureOfWork" asp-items="@ViewBag.NatureOfWorkList" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Was the author's contribution a "work made for hire"</label>
+                            <select asp-for="IsAuthorWorkMadeForHire" asp-items="@ViewBag.WorkMadeForHireList" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Copyright author date of <br />birth</label>
+                            <input asp-for="LLCCopyRightAuthorDob" class="form-control" readonly />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Copyright author date of death <br />(Year Only)</label>
+                            <input asp-for="CopyRightAuthorDod" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Author's citizenship or place of domicile</label>
+                            <input asp-for="CitizenshipOrDomicile" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Nature of authorship </label>
+                            <input asp-for="NatureOfAuthorship" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Year in which the creation of this work was completed</label>
+                            <input asp-for="CreationWorkYear" class="form-control" readonly />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Date and nation of first publication of this particular work</label>
+                            <input asp-for="LLCDateOfPublication" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Name of the copyright claimant (who is claiming the copyright rights to the work)</h6>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Address</label> <em class="required text-danger">* </em>
+                            <input asp-for="CcAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Phone</label> <em class="required text-danger">* </em>
+                            <input asp-for="CcPhone" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Email</label> <em class="required text-danger">* </em>
+                            <input asp-for="CcEmail" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Has registration of this work, or for an earlier version of this work, already been made in the Copyright Office?"</label>
+                            <select asp-for="RegistrationOfWork" asp-items="@ViewBag.RegistrationWorkList" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">Is this a changed version, compilation, or derivative <br />work?</label>
+                            <select asp-for="WorkVersion" asp-items="@ViewBag.WorkVersionList" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">Additional Notes/Comments</label> <em class="required text-danger">* </em>
+                            <textarea asp-for="AdditionalNotes" class="form-control"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>
+                    We will need to file one copy of your work with the Copyright Office. Please note that you will need to submit samples of each category of work claimed - the copyright office will only register what it receives.
+                    Submit work (PDF, JPG, WAV, DOC, DOCX etc.)
+                </label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @*<label class="control-label">Download Submit Work File</label>*@
+                            <h4><a href="@ViewBag.SubmitWorkFile" download><b>Click to download submit work File</b></a></h4>
+                        </div>
+                    </div>
+                </div>
+                <label>*A “work made for hire” is defined as:</label>
+                <ul>
+                    <li>(1) a work prepared by an employee within the scope of his/her employment</li>
+                    <li>2) a work specifically ordered or commissioned for use as a contribution to a collective work part of a motion picture, etc. if the parties expressly agree in a written instrument signed by them that the work shall be considered a work made for hire.</li>
+                </ul>
+                <label>Please note that the attorney-client relationship has not been established simply by filling out a form.</label>
+                <label>
+                    The undersigned declares that he or she believes the abovementioned information to be accurate and truthful.
+                </label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Print Name</label> <em class="required text-danger">* </em>
+                            <input asp-for="PrintName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Signature</label> <em class="required text-danger">* </em>
+                            <input asp-for="Signature" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Date</label> <em class="required text-danger">* </em>
+                            <input asp-for="LLCDate" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Application Form Submit Detail</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Status</label> <em class="required text-danger">* </em>
+                            <input type="text" value="Submitted" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Submitted On</label> <em class="required text-danger">* </em>
+                            <input asp-for="CreatedOnDateString" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+
+        fnActiveMenuLink('#userFormDetail-menu');</script>
+}

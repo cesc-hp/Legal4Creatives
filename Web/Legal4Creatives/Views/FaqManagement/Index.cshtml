@@ -1,0 +1,80 @@
+﻿@model List<FaqManagementViewModel>
+@{
+    ViewData["Title"] = "Faq Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!--Banner starts here-->
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <h1 class="h2 wow bounceInLeft">Frequently Asked <br>Questions</h1>
+            <div class="wow bounceInRight">
+                <img src="~/images/faq.png" alt="faq" title="FAQ">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Banner End here-->
+<!--Banner Start here-->
+
+<div class="faq--section row--pad">
+    <div class="container">
+
+        @foreach (var faqItem in Model)
+        {
+            if (faqItem.DisplayOrder == 1)
+            {
+                <div class="accordian wow active bounceInUp">
+                    <h5 class="accordion-title js-accordion-title h6">@faqItem.Question<span></span></h5>
+                    <div class="accordian-content">
+                        <p>@faqItem.Answer</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="accordian wow bounceInUp">
+                    <h5 class="accordion-title js-accordion-title h6">@faqItem.Question<span></span></h5>
+                    <div class="accordian-content">
+                        <p>@faqItem.Answer</p>
+                    </div>
+                </div>
+            }
+        }
+
+        <div class="acc-action wow bounceInUp">
+            <a href="javascript:void(0)" title="load more" class="btn blackbg"><div>View more</div><span></span></a>
+        </div>
+    </div>
+</div>
+<!--Banner End here-->
+@section Scripts{
+    <script type="text/javascript">
+        // add class current to the navigation
+        $("#faqNav").addClass("current");
+
+        $('.accordian > h5').click(function () {
+            setTimeout(() => {
+                $('body, html').animate({
+                    scrollTop: $(this).parent('.accordian').offset().top
+                }, 500)
+            }, 500)
+
+            $(this).parent('div').toggleClass('active');
+            $(this).parent('div').siblings().removeClass('active');
+            $(this).next('div').slideToggle();
+            $(this).parent('div').siblings().find('.accordian-content').slideUp();
+        });
+
+        $('.accordian:gt(5)').hide();
+        $(".faq--section .acc-action a").click(function () {
+            $('.accordian').siblings('.accordian').show();
+            $(this).hide();
+        });
+    </script>
+
+
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

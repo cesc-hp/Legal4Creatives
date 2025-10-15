@@ -1,0 +1,235 @@
+﻿@model ServicePaymentSummaryViewModel
+@using Evince.Utility;
+@inject Microsoft.Extensions.Options.IOptionsSnapshot<StripeSettings> _stripeSettings
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var sService = Model.SelectedServiceRecords.Select(x => x.Id).ToList();
+    var totalPrice = Model.TotalPrice;
+}
+
+<style>
+    #snackbar {
+        visibility: hidden;
+        min-width: 250px;
+        margin-left: -125px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 2px;
+        padding: 16px;
+        position: fixed;
+        z-index: 1;
+        left: 50%;
+        bottom: 30px;
+        font-size: 17px;
+        margin-left: 0;
+        transform: translateX(-50%);
+        -webkit-transform: translateX(-50%);
+        -moz-transform: translateX(-50%);
+    }
+
+    img.powered-by {
+        width: 10%;
+        margin-bottom: 20px;
+    }
+#snackbar.show {
+  visibility: visible;
+  -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+@@-webkit-keyframes fadein {
+  from {bottom: 0; opacity: 0;}
+  to {bottom: 30px; opacity: 1;}
+}
+
+@@keyframes fadein {
+  from {bottom: 0; opacity: 0;}
+  to {bottom: 30px; opacity: 1;}
+}
+</style>
+
+<div class="main">
+    <!--Banner starts here-->
+    <div class="banner-style blackBg">
+        <div class="container">
+            <div class="banner-style-inner">
+                <h1 class="h2 wow bounceInLeft">Checkout</h1>
+                <div class="wow bounceInRight">
+                    <img src="~/images/shopping-cart.png" alt="carte service card image" title="carte service card image">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Banner End here-->
+
+
+    <div class="checkout--section row--pad clearfix">
+        <div class="container">
+            <div class="checkout-left wow bounceInLeft example2">
+                <h5>Payment Info</h5>
+                <form id="serviceForm">
+                    <div class="add_card">
+                        <div class="card_number">
+
+                            <div class="field">
+                                <i class="fa fa-credit-card"></i>
+                                <div id="example2-card-number" class="input card-number-field empty"></div>
+                            </div>
+                        </div>
+                        <div class="card_expiry">
+                            <div class="field half-width">
+                                <div id="example2-card-expiry" class="input empty"></div>
+                            </div>
+                            <div class="field half-width">
+                                <div id="example2-card-cvc" class="input empty"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <style type="text/css">
+
+                        .add_card {
+                            background-color: #fff;
+                            box-shadow: 0 0 10px #ddd;
+                            border-radius: 5px;
+                            margin-bottom: 20px;
+                            padding: 15px;
+                            float: left;
+                            width: 100%;
+                        }
+
+                            .add_card .field.half-width {
+                                float: left;
+                                width: 50%;
+                                border-left: 1px #ddd solid;
+                                padding-left: 6%;
+                            }
+
+                            .add_card .card_expiry {
+                                float: left;
+                                width: 42%;
+                            }
+
+                            .add_card .card_number {
+                                float: left;
+                                width: 56%;
+                                margin-right: 2%;
+                            }
+
+                        .error {
+                            color: red;
+                            font-size: 12px;
+                            clear: both;
+                        }
+
+                        .card_number .fa {
+                            float: left;
+                            width: 30px;
+                            font-size: 22px;
+                            color: #006a8f;
+                            margin-right: 7px;
+                            margin-top: -2px;
+                            height: 16px;
+                        }
+
+                        .card_number .card-number-field {
+                            width: calc(100% - 50px);
+                            float: left;
+                        }
+
+                        @@media screen and (max-width:767px) {
+                            .add_card {
+                                padding: 10px;
+                            }
+                        }
+                    </style>
+                    <div class="error" id="errordiv" role="alert"> <span class="message"></span></div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-sm-12 btn-center">
+                                <button class="btn btn-primary" type="submit" id="btnServicePayment">Confirm Payment</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="snackbar">Do not press back button OR refresh the page while the payment process is going on.</div>
+                </form>
+            </div>
+            <div class="checkout-right wow bounceInRight orderSM">
+                <partial name="_OrderSummary" />
+                @*<h5>Order Summary</h5>
+        <p class="title">À La Carte Services</p>
+        <ul>
+            @foreach (var data in Model.SelectedServiceRecords)
+            {
+                <li>
+                    <div><img src="~/images/docs.png" alt="carte service image icon" title="carte service image icon">@data.ServiceName</div><span class="price">$@data.Price</span>
+                </li>
+            }
+        </ul>
+        <div class="total">
+            <p>Subtotal</p>
+            <span class="price">$@Model.TotalPrice</span>
+        </div>*@
+            </div>
+        </div>
+    </div>
+    <div class="row text-center"> <img src="~/images/Powered-by-Stripe.svg" class="img-thumbnail powered-by" /></div>
+</div>
+@section Scripts{
+    <script src="https://unpkg.com/sweetalert2@7.1.1/dist/sweetalert2.all.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script type="text/javascript">
+
+
+        // Prevent user from re navigating to the page after payment success
+        function preventBack() { window.history.forward(); }
+        setTimeout("preventBack()", 0);
+        window.onunload = function () { null };
+
+        var carteServicePayment = {};
+        carteServicePayment.StripePublishKey = '@_stripeSettings.Value.PublishableKey';
+        carteServicePayment.MakeServicePayment = '@Url.Action("MakeServicePayment","UserService")';
+        carteServicePayment.TotalPrice = '@totalPrice';
+        carteServicePayment.DiscountPrice = 0;
+        carteServicePayment.PromoCode = '';
+        carteServicePayment.IsPromoCodeApplied = false;
+        carteServicePayment.SSID = @Html.Raw(Json.Serialize(sService));
+        $(document).on('keypress', "#coupon", function (e) {
+            if (e.which == 13) {
+                fnApplyPromoCode();
+                e.preventDefault();
+            }
+        });
+        $(document).on("click", "#btnPromoCode", function () {
+            fnApplyPromoCode()
+        });
+        function fnApplyPromoCode() {
+            var promoCode = $("#coupon").val();
+            if (promoCode) {
+                $.ajax({
+                    url: "/userService/ApplyPromoCode",
+                    type: "POST",
+                    dataType: "html",
+                    data: { serviceIds: @Html.Raw(Json.Serialize(sService)), promoCode: promoCode, totalPrice: "@totalPrice" },
+                    success: function (response) {
+                        // console.log(response);
+                        $(".orderSM").html(response);
+                    }
+                })
+            }
+            else {
+                swal({
+                    title: "Failed",
+                    text: "Enter Promo Code",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+            }
+        }
+    </script>
+    <script src="~/PaymentJs/servicePayment.js"></script>
+}
+
+
+

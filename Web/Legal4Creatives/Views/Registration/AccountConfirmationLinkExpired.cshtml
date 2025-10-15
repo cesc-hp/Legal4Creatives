@@ -1,0 +1,43 @@
+﻿@model AccountResetLinkViewModel
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+<div class="login-main forgot">
+    <div class="login-left wow bounceInLeft on-hover_img" style=" background-image: url(/images/loginnew-color.jpg);">
+        <div class="login-logo">
+            <a asp-action="Index" asp-controller="Home">
+                <img src="/images/logo.png" alt="Legal 4 Creative Logo" title="Legal 4 Creative Logo">
+            </a>
+        </div>
+        <div class="login-left-content">
+            <h3><strong>Welcome Back</strong> Login To your account</h3>
+            <ul>
+                <li class="active"><a asp-action="Login" asp-controller="Account" title="login link">Login</a></li>
+                <li><a asp-action="SignUp" asp-controller="Registration" title="Sign up">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="login-right wow bounceInRight">
+        <div class="login-form">
+            <div class="icon">
+                <img src="~/images/email.png" alt="" title="">
+            </div>
+            <h3>Account Activation Link Expired</h3>
+            <p>Your account activation link is expired. Enter your email id and click below button get your account activation link again</p>
+            <form asp-controller="Registration" asp-action="ResetAccountActivationLink" method="get">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-row">
+                    <label>Email address<em class="required text-danger">* </em></label>
+                    <input type="text" asp-for="Email" placeholder="Enter email address">
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-action">
+                    <input type="submit" value="Send Account Activation Link">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

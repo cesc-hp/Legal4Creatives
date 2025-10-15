@@ -1,0 +1,218 @@
+﻿@model CopyRightRegistrationViewModel
+@using Evince.Utility
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <h1 class="h2 wow bounceInLeft">CopyRight Registration Application Preview</h1>
+            <div class="wow bounceInRight">
+                <img src="~/images/docs.png" alt="profile image icon" title="profile image icon">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row--pad">
+    <div class="container">
+        <form>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row wow bounceInRight">
+                        <label>We want to make sure that your work is eligible for copyright protection. In general, a copyright can protect original creative works, such as books, songs, photographs, and computer programs.</label>
+                        <label>If your work falls into one of the following categories, it does not qualify for copyright protection:</label>
+                        <ul style="list-style-type:disc;">
+                            <li>Titles, names, short phrases and slogans</li>
+                            <li>Ideas and concepts that are not expressed in a tangible work</li>
+                            <li>Blank forms</li>
+                            <li>Works that have not been written down or recorded</li>
+                            <li>Works to which you have not contributed anything original or creative</li>
+                            <li>Useful articles</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Title of work to be registered<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="TitleOfWork" placeholder="eg - music video">
+                            <span asp-validation-for="TitleOfWork" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Any previous or alternative titles<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="PreviousOrAlternateTitle" placeholder="eg - divine music">
+                            <span asp-validation-for="PreviousOrAlternateTitle" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Nature of work<em class="required text-danger">* </em></label>
+                            <select asp-for="NatureOfWork" disabled="disabled" asp-items="@ViewBag.NatureOfWorkList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="NatureOfWork" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Was the author's contribution a "work made for hire"?<em class="required text-danger">* </em></label>
+                            <select asp-for="IsAuthorWorkMadeForHire" disabled="disabled" asp-items="@ViewBag.WorkMadeForHireList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="IsAuthorWorkMadeForHire" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="copyRightAuthorDOBDatePicker">
+                            <label>Copyright author date of birth (MM/DD/YYYY)<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="CopyRightAuthorDob" id="copyRightAuthorDOBValue" placeholder="eg - 02/25/2020" >
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="CopyRightAuthorDob" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="copyRightAuthorDODDatePicker">
+                            <label>Copyright author date of death (Year Only)<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="CopyRightAuthorDod" id="copyRightAuthorDODValue"  placeholder="eg - 2020">
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="CopyRightAuthorDod" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="CreationOfWorkDatePicker">
+                            <label>Year in which the creation of this work was completed<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="CreationWorkYear" id="creationOfWorkDatePickerValue" placeholder="eg - 2019" >
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="CreationWorkYear" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Author's citizenship or place of domicile<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="CitizenshipOrDomicile" placeholder="eg - california">
+                            <span asp-validation-for="CitizenshipOrDomicile" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Nature of authorship<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="NatureOfAuthorship" placeholder="eg - words, co-author of music, dramatization, etc.">
+                            <span asp-validation-for="NatureOfAuthorship" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight input-group date" id="publicationDatePicker">
+                            <label>Date and nation of first publication of this particular work (MM/DD/YYYY)<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="DateOfPublication" id="publicationDatePickerValue" placeholder="eg - 02/25/2020" >
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="DateOfPublication" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Is this a changed version, compilation, or derivative work?<em class="required text-danger">* </em></label>
+                            <select asp-for="WorkVersion" disabled="disabled" asp-items="@ViewBag.WorkVersionList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="WorkVersion" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-row wow bounceInRight">
+                            <label>Has registration of this work, or for an earlier version of this work, already been made in the Copyright Office?<em class="required text-danger">* </em></label>
+                            <select asp-for="RegistrationOfWork" disabled="disabled" asp-items="@ViewBag.RegistrationWorkList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="RegistrationOfWork" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <label>Name of the copyright claimant (who is claiming the copyright rights to the work)</label>
+                </div>
+                <div class="form-row-threecol">
+                    <div class="form-row wow bounceInRight">
+                        <label>Address<em class="required text-danger">* </em></label>
+                        <input type="text" readonly="readonly" asp-for="CcAddress" placeholder="eg - max street">
+                        <span asp-validation-for="CcAddress" class="text-danger"></span>
+                    </div>
+                    <div class="form-row wow bounceInRight">
+                        <label>Phone<em class="required text-danger">* </em></label>
+                        <input type="text" readonly="readonly" asp-for="CcPhone" placeholder="eg - 8585-858-858">
+                        <span asp-validation-for="CcPhone" class="text-danger"></span>
+                    </div>
+                    <div class="form-row wow bounceInRight">
+                        <label>Email<em class="required text-danger">* </em></label>
+                        <input type="text" readonly="readonly" asp-for="CcEmail" placeholder="eg - david@yahoo.com">
+                        <span asp-validation-for="CcEmail" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row-threecol">
+                    <div class="form-row wow bounceInRight">
+                        <label>Additional notes/comments</label>
+                        <textarea asp-for="AdditionalNotes" disabled="disabled" rows="5" cols="50"></textarea>
+                        <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <label>
+                        Uploaded file one copy of your work with the Copyright Office.  
+                    </label>
+                    <div class="form-row tab--action">
+                        <div style="clear:both">
+                            <a id="viewer" href="@Model.PreviewFilePath" class="btn black btnPreview" download="download">Download</a>
+                        </div>
+                    </div>
+                    <label>*A “work made for hire” is defined as:</label>
+                    <ul>
+                        <li>(1) a work prepared by an employee within the scope of his/her employment</li>
+                        <li>(2) a work specifically ordered or commissioned for use as a contribution to a collective work part of a motion picture, etc. if the parties expressly agree in a written instrument signed by them that the work shall be considered a work made for hire.</li>
+                    </ul>
+                    <label>Please note that the attorney-client relationship has not been established simply by filling out a form.</label>
+                    <label>
+                        The undersigned declares that he or she believes the above mentioned information to be accurate and truthful.
+                    </label>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Print Name<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="PrintName" placeholder="eg - David Mark">
+                            <span asp-validation-for="PrintName" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Signature<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="Signature" placeholder="eg - David Mark">
+                            <span asp-validation-for="Signature" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="signedDatePicker">
+                            <label>Date<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="Date" id="signedDatePickerValue" placeholder="eg - 02/25/2021" >
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="Date" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--action tab--row  wow bounceInUp widthauto">
+                <a href="javascript:void(0)" onclick="window.close();" class="btn black btnPreview">Close</a>
+            </div>
+        </form>
+    </div>
+</div>

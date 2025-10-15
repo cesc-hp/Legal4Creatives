@@ -1,0 +1,125 @@
+﻿@model SubscriptionViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item"><a asp-controller="Subscription" asp-action="Index">Subscription Management</a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div class="tile-title-w-btn">
+                <h3 class="title"></h3>
+                <p>
+                    <a asp-action="ViewSubscriptionServices" asp-controller="Subscription" asp-route-subscriptionId="@Model.Id" class="btn btn-primary btn-flat"><i class="fa fa-lg fa-info"></i> View Services</a>
+                </p>
+            </div>
+            <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+            <form asp-controller="Subscription" asp-action="Update" method="post" id="subscriptionForm">
+                <div class="clearfix"></div>
+                <input asp-for="Id" type="hidden" class="form-control" />
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="SubscriptionName" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="SubscriptionName" class="form-control" />
+                            <span asp-validation-for="SubscriptionName" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="ProductId" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="ProductId" class="form-control" readonly="readonly" />
+                            <span asp-validation-for="ProductId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="PriceId" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="PriceId" class="form-control" readonly="readonly" />
+                            <span asp-validation-for="PriceId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="RecurringInterval" class="control-label"></label><em class="required text-danger">* </em>
+                            <select asp-for="RecurringInterval" class="form-control">
+                                <option value="monthly">Monthly</option>
+                            </select>
+                            <span asp-validation-for="RecurringInterval" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Amount" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="Amount" type="number" class="form-control" readonly="readonly" />
+                            <span asp-validation-for="Amount" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Currency" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="Currency" class="form-control" readonly="readonly" />
+                            <span asp-validation-for="Currency" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Description" class="control-label"></label><em class="required text-danger">* </em>
+                            <textarea asp-for="Description" class="form-control"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Status" class="control-label"></label>
+                            <select disabled asp-for="Status" asp-items="@ViewBag.StatusList" class="form-control"></select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ln_solid"></div>
+                <div class="tile-footer">
+                    <button class="btn btn-primary btnSubscriptionSubmit" type="button">Submit</button>
+                    <a class="btn btn-secondary btnSubscriptionCancel" asp-action="Index"><i class="fa fa-fw fa-lg fa-times-circle"></i>Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $(document).on("click", ".btnSubscriptionSubmit", function () {
+            if ($("#subscriptionForm").valid()) {
+                $(".btnSubscriptionSubmit").attr("disabled", true);
+                $(".btnSubscriptionCancel").removeAttr('href');
+                $("#subscriptionForm").submit();
+            }
+        });
+        fnActiveMenuLink('#subscription-menu');</script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+
+
+

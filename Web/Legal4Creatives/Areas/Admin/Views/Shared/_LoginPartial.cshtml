@@ -1,0 +1,34 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Legal4Creatives.Model.Identity.ApplicationUser> SignInManager
+@inject UserManager<Legal4Creatives.Model.Identity.ApplicationUser> UserManager
+
+
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <ul class="app-nav">
+        <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+            <!-- User Menu-->
+            <li class="dropdown">
+                <a class="app-nav__item" href="#" data-toggle="dropdown" aria-label="Open Profile Menu"><i class="fa fa-user fa-lg"></i></a>
+                <ul class="dropdown-menu settings-menu dropdown-menu-right">
+                    <li><a class="dropdown-item" href=@Url.Action("AdminUserProfile", "AdminProfile")><i class="fa fa-user fa-lg"></i> Profile</a></li>
+                    <li><a class="dropdown-item" href=@Url.Action("ChangePassword", "AdminProfile")><i class="fa fa-key fa-lg"></i> Change Password</a></li>
+                    <li><a class="dropdown-item" id="logoutLink" href="#"><i class="fa fa-sign-out fa-lg"></i> Logout</a></li>
+                </ul>
+            </li>
+        </form>
+    </ul>
+
+}
+else
+{
+    <ul class="app-nav">
+        <li><a asp-area="Admin" asp-controller="Account" asp-action="Login" class="alert-link">Log in</a></li>
+    </ul>
+}
+
+<script type="text/javascript">
+    var logout = document.getElementById("logoutLink");
+    logout.onclick = function () { document.getElementById('logoutForm').submit(); }
+</script>

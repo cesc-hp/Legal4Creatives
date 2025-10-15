@@ -1,0 +1,239 @@
+﻿@model BusinessFormationViewModel
+@using Evince.Utility
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <h1 class="h2 wow bounceInLeft">LLC Preview</h1>
+            <div class="wow bounceInRight">
+                <img src="~/images/docs.png" alt="profile image icon" title="profile image icon">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row--pad">
+    <div class="container">
+        <form>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Limited Liability Company Name<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="Llcname" placeholder="Company Name">
+                            <span asp-validation-for="Llcname" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>LLC Identifier (This will be added to the end of the proposed Name (choose one))<em class="required text-danger">* </em></label>
+                            <select disabled="disabled" asp-for="LLCidentifier" asp-items="@ViewBag.LLCIdentifier">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="LLCidentifier" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Business Address</h6>
+                    </div>
+                    <label>Initial Street Address of the Designated Office in California</label>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Street Address<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="IsaStreetAddress" placeholder="eg - max street">
+                            <span asp-validation-for="IsaStreetAddress" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>City<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="IsaCity" placeholder="eg - Miami">
+                            <span asp-validation-for="IsaCity" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>State<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="IsaState" placeholder="eg - California">
+                            <span asp-validation-for="IsaState" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Zip/Postal Code<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="IsaZipPostalCode" placeholder="eg - 56858">
+                            <span asp-validation-for="IsaZipPostalCode" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <label>Initial Mailing Address</label>
+                    @*<div class="form-row">
+                    <div class="form-row wow bounceInRight">
+                        <label>Is the Initial Mailing Address of the LLC the same as the Initial Street Address of the Designated Office in California?<em class="required text-danger">* </em></label>
+                        <label>If No, kindly fill the Initial Mail Address of the LLC Below</label>
+                        <span><input type="radio" value="yes" name="isSameAddresRdBtn" />&nbsp;&nbsp;Yes</span>&nbsp;&nbsp;
+                        <span><input type="radio" value="no" name="isSameAddresRdBtn" />&nbsp;&nbsp;No</span>
+                    </div>
+                </div>*@
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Street Address<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="ImaStreetAddress" placeholder="eg - max street">
+                            <span asp-validation-for="ImaStreetAddress" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>City<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="ImaCity" placeholder="eg - Miami">
+                            <span asp-validation-for="ImaCity" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>State<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="ImaState" placeholder="eg - California">
+                            <span asp-validation-for="ImaState" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Zip/Postal Code<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="ImaZipPostalCode" placeholder="eg - 56858">
+                            <span asp-validation-for="ImaZipPostalCode" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Service of Process</h6>
+                    </div>
+                    <label>An Agent for Service of Process is responsible for accepting legal documents (e.g. service of process, lawsuits, other types of legal notices, etc.) on behalf of the LLC.</label>
+                    <div class="form-row-threecol">
+                        @{ var ProcessName = string.Empty;
+                            if (Model.TypeOfServiceProcess == TypeOfProcess.Individual)
+                            {
+                                ProcessName = "Individual";
+                            }
+                            else
+                            {
+                                ProcessName = "California Registered Corporate Agent(1505) Information";
+                            }
+                        }
+                        <label>Selected Service of Process: - @ProcessName</label>
+                    </div>
+                    @if (Model.TypeOfServiceProcess == TypeOfProcess.Individual)
+                    {
+                        <div class="form-row-threecol individualSection">
+                            <div class="form-row wow bounceInRight">
+                                <label>First Name and Last Name<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualFirstLastName" placeholder="eg - max">
+                                <span asp-validation-for="IndividualFirstLastName" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Street Address<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualStreetAddress" placeholder="eg - max street">
+                                <span asp-validation-for="IndividualStreetAddress" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>City<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualCity" placeholder="eg - Miami">
+                                <span asp-validation-for="IndividualCity" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>State<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualState" placeholder="eg - California">
+                                <span asp-validation-for="IndividualState" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Zip/Postal Code<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualZipPostalCode" placeholder="eg - 56858">
+                                <span asp-validation-for="IndividualZipPostalCode" class="text-danger"></span>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-row-twocol crcaSection">
+                            <div class="form-row">
+                                <label>California Registered Corporate Agent (1505) information</label>
+                                <div class="form-row wow bounceInRight">
+                                    <textarea asp-for="AgentInformation" disabled="disabled" rows="5" cols="50"></textarea>
+                                    <span asp-validation-for="AgentInformation" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Management Structure</h6>
+                    </div>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Select the LLC Management Structure<em class="required text-danger">* </em></label>
+                            <select disabled="disabled" asp-for="LLCmanagementStructure" asp-items="@ViewBag.LLCManagementStructureList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="LLCmanagementStructure" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Organizer Electronic Signature</h6>
+                    </div>
+                    <label>Enter the Organizer Name and Organizer Email where submission status updates will be sent. Only one Organizer is required.</label>
+                    <label>By typing your name below, you acknowledge that you are electronically signing this document as the organizer of the LLC and that all information is true and correct.</label>
+                    <label>The LLC being formed may NOT be listed as the Organizer. Please refer to the filing tips above for further information.</label>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Organizer Name<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="OrganizerName" placeholder="eg - David Mac">
+                            <span asp-validation-for="OrganizerName" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Organizer Email<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="OrganizerEmail" placeholder="eg - david@yahoo.com">
+                            <span asp-validation-for="OrganizerEmail" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Re -Enter Email<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="OrganizerReEnterEmail" placeholder="eg - david@yahoo.com">
+                            <span asp-validation-for="OrganizerReEnterEmail" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <label>File Date</label>
+                    <label>The default File Date will be the date the submission is received by the Secretary of State in fileable order. However, you may specify a Future File Date not to exceed 90 days in the future.</label>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Would you like a future file date</label>
+                            <select disabled="disabled" asp-for="LLCIsFutureFileDateSelect" asp-items="@ViewBag.FutureFileDateSelectionList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="LLCIsFutureFileDateSelect" class="text-danger"></span>
+                        </div>
+                        @if (Model.LLCIsFutureFileDateSelect == (short)FutureFileDateSelect.Yes)
+                        {
+                            <div class="form-row futureFileDateSection input-group date" id="datetimepicker1">
+                                <label>Specify a Future file date</label>
+                                <input type="text" readonly="readonly" asp-for="FutureFileDate" id="dateTimeValue1" placeholder="eg: 07/12/2021" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                                <span asp-validation-for="FutureFileDate" class="text-danger"></span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div> 
+            <div class="tab--action tab--row  wow bounceInUp widthauto">
+                <a href="javascript:void(0)" onclick="window.close();" class="btn black btnPreview">Close</a>
+            </div>
+        </form>
+    </div>
+</div>

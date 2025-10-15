@@ -1,0 +1,111 @@
+﻿@model AdminServiceViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item"><a asp-controller="Service" asp-action="Index">Service Management</a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+            <form asp-controller="Service" asp-action="Add" method="post" id="serviceForm">
+                <div class="clearfix"></div>
+                <input asp-for="Id" type="hidden" class="form-control" />
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="ServiceName" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="ServiceName" class="form-control"/>
+                            <span asp-validation-for="ServiceName" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @if (Model.IsPaidService == (short)Evince.Utility.IsPaidService.False)
+                            {
+                                <label asp-for="Price" class="control-label"></label><em class="required text-danger">* </em>
+                                <br/><span>This is a Free Service.</span>
+                                <input readonly asp-for="Price" class="form-control" />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            }
+                            else
+                            {
+                                <label asp-for="Price" class="control-label"></label><em class="required text-danger">* </em>
+                                <input asp-for="Price" class="form-control" />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="IndustryId" class="control-label"></label>
+                            <select asp-for="IndustryId" asp-items="@ViewBag.IndustryList" class="form-control"></select>
+                            <span asp-validation-for="IndustryId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @if (!string.IsNullOrEmpty(Model.Id))
+                            {
+                                <label asp-for="Status" class="control-label"></label>
+                                <select disabled asp-for="Status" asp-items="@ViewBag.StatusList" class="form-control"></select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            }
+                            else
+                            {
+                                <label asp-for="Status" class="control-label"></label><br />
+                                <span>*Status will be by default InActive while adding new entity</span>
+                                <select asp-for="Status" disabled class="form-control">
+                                    <option value="2">InActive</option>
+                                </select>
+                                @*<select asp-for="Status" asp-items="@ViewBag.StatusList" class="form-control"></select>*@
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="ServiceDescription" class="control-label"></label><em class="required">* </em>
+                            <textarea asp-for="ServiceDescription" class="form-control ckeditor trim-input"></textarea>
+                            <span asp-validation-for="ServiceDescription" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ln_solid"></div>
+                <div class="tile-footer">
+                    <button class="btn btn-primary btnServiceSubmit" type="button">Submit</button>
+                    <a class="btn btn-secondary btnServiceCancel" asp-action="Index"><i class="fa fa-fw fa-lg fa-times-circle"></i>Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/Admin/js/plugins/ckeditor/ckeditor.js"></script>
+    <script>
+        $(document).on("click", ".btnServiceSubmit", function () {
+            if ($("#serviceForm").valid()) {
+                $(".btnServiceSubmit").attr("disabled", true);
+                $(".btnServiceCancel").removeAttr('href');
+                $("#serviceForm").submit();
+            }
+        });
+        fnActiveMenuLink('#service-menu');</script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

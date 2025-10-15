@@ -1,0 +1,129 @@
+﻿@using Evince.Utility
+@using System.Security.Claims
+@inject Legal4Creatives.Service.Contract.Common.ICommonService _commonService
+@{
+    var isCookiePolicyAccept = CookieHelper.GetSelectedCookieTerm(Context);
+    var isUserHasSubscribed = false;
+    var isUserHasPurchasedAnyService = false;
+    if (User.Identity.IsAuthenticated)
+    {
+        var userId = User.Claims.Where(x => x.Type == ClaimTypes.NameIdentifier).Select(x => x.Value).FirstOrDefault();
+        isUserHasSubscribed = _commonService.IsUserHasAnyActiveSubscription(userId).Data;
+        isUserHasPurchasedAnyService = _commonService.IsUserHasAnyServicePurchased(userId).Data;
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Legal 4 Creatives</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0" />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="keywords" content="Legal 4 Creatives">
+    <meta name="description" content="Layout Legal 4 Creatives">
+    <link rel="shortcut icon" href="~/images/favicon/favicon.png" type="image/x-icon">
+    <link rel="icon" href="~/images/favicon/favicon.png" type="image/x-icon">
+    <!--Fonts Awesome starts-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" />
+    <!--Fonts Awesome End-->
+    <!--Google Fonts starts-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!--Google End starts-->
+    <!--css styles starts-->
+    <link rel="stylesheet" type="text/css" href="~/css/rs6.css">
+    <link rel="stylesheet" type="text/css" href="~/css/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="~/css/slick.css">
+    <link rel="stylesheet" type="text/css" href="~/css/style.css">
+    <link rel="stylesheet" type="text/css" href="~/css/responsive.css">
+    <link href="~/css/sweetalert.css" rel="stylesheet" />
+    @RenderSection("Style", required: false)
+    <!--css styles ends-->
+
+    <script src="~/js/jquery-min.js"></script>
+</head>
+<body>
+    <partial name="_Header" />
+    <div class="main">
+        @RenderBody()
+    </div>
+    <partial name="_Footer" />
+
+    @if (string.IsNullOrWhiteSpace(isCookiePolicyAccept))
+    {
+        <div class="cookie wow bounceInUp" data-wow-delay="3500ms">
+            <div class="icon">
+                <img src="~/images/cookie.png" alt="" title="">
+            </div>
+            <p>This website uses cookies for the best user experience. By using our site you agree to our <a style="color:white;" target="_blank" asp-action="Index" asp-controller="Cms" asp-route-key="@Evince.Utility.CMSKeyConstants.PrivacyPolicy"><b><u>Privacy Policy</u></b></a></p>
+            <div class="buttons">
+                <a href="#" id="cookie-reject" title="cookie reject" class="btn whitebg"><div>Reject</div><span></span></a>
+                <a href="#" id="cookie-accept" title="cookie accept" class="btn"><div>Accept</div><span></span></a>
+            </div>
+        </div>
+    }
+    <!--scripts starts here-->
+    <script type="text/javascript" src="~/js/rbtools.min.js"></script>
+    <script type="text/javascript" src="~/js/rs6.min.js"></script>
+    <script type="text/javascript" src="~/js/wow.min.js"></script>
+    <script type="text/javascript" src="~/js/slick.min.js"></script>
+    <script type="text/javascript" src="~/js/general.js"></script>
+    <script src="~/js/sweetalert.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // site path
+            var pagename = window.location.pathname.split('/');
+
+            var isUserSubscribed = JSON.parse("@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(isUserHasSubscribed))");
+            var isUserService = JSON.parse("@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(isUserHasPurchasedAnyService))");
+                if (pagename[1] != "service-checkout") {
+                    if (pagename[1] != "checkout") {
+                        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+                        (function () {
+                            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+                            s1.async = true;
+                            s1.src = 'https://embed.tawk.to/61ee4bf69bd1f31184d8ec22/1fq5dhg43';
+                            s1.charset = 'UTF-8';
+                            s1.setAttribute('crossorigin', '*');
+                            s0.parentNode.insertBefore(s1, s0);
+                        })();
+                    }
+                }
+
+
+
+            $('#cookie-accept').click(function () {
+                $.ajax({
+                    url: "/Home/SetCookiePolicy",
+                    type: "Get",
+                    success: function (data) {
+                        $('.cookie').hide();
+                    },
+                    error: function () {
+                        $('.cookie').hide();
+                    }
+                });
+            });
+
+            $('#cookie-reject').click(function () {
+                $.ajax({
+                    url: "/Home/DeclineCookie",
+                    type: "Get",
+                    success: function (data) {
+                        $('.cookie').hide();
+                    },
+                    error: function () {
+                        $('.cookie').hide();
+                    }
+                });
+            });
+
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+    <!--scripts ends here-->
+</body>
+</html>

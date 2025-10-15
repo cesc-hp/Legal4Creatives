@@ -1,0 +1,223 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!--Banner starts here-->
+<style>
+    #snackbar {
+        visibility: hidden;
+        min-width: 250px;
+        margin-left: -125px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 2px;
+        padding: 16px;
+        position: fixed;
+        z-index: 1;
+        left: 50%;
+        bottom: 30px;
+        font-size: 17px;
+        margin-left: 0;
+        transform: translateX(-50%);
+        -webkit-transform: translateX(-50%);
+        -moz-transform: translateX(-50%);
+    }
+
+        #snackbar.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+
+    @@-webkit-keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 30px;
+            opacity: 1;
+        }
+    }
+
+    @@keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 30px;
+            opacity: 1;
+        }
+    }
+</style>
+<div class="about--banner works blackBg text-center">
+    <div class="container">
+        @*<p class="wow bounceInUp">How it works</p>*@
+        <h1 class="h2 wow bounceInUp">Protect your business with just<br/> a few simple steps</h1>
+        <div class="about--banner-img wow bounceInUp">
+            <img src="~/images/howitworksnew-color.jpg" class="on-hover_img" alt="How it works" title="How it works">
+        </div>
+    </div>
+</div>
+<!--Banner End here-->
+<div class="service--works row--pad clearfix">
+    <div class="container">
+        <div class="service--works-inner">
+            <div class="left">
+                <h2 class="wow bounceInLeft">How Our Services Work</h2>
+                <P data-wow-delay="300ms" class="wow bounceInLeft">
+                    We offer subscription-based services as well as à la carte services.
+                    All our services have detailed descriptions. If you aren’t sure what services, 	you might need visit our FAQ page or send us an email and a team member will get back to you within 24 hours.
+                </P>
+                <ul data-wow-delay="600ms" class="tabs wow bounceInLeft">
+                    <li data-tab="tab1" class="current"><a href="javascript:void(0)" title="How subscription works">Subscription</a></li>
+                    <li data-tab="tab2"><a href="javascript:void(0)" title="How A la carte services works">À LA Carte</a></li>
+                </ul>
+            </div>
+            <div class="right">
+                <div id="tab1" class="tab-content current">
+                    <ul>
+                        <li class="active wow bounceInUp">
+                            <span>01</span>
+                            <div class="icon">
+                                <img src="~/images/choose-subscription.png" alt="" title="">
+                            </div>
+                            <div class="text">
+                                <h6>Explore our informative website</h6>
+                                <p>Learn about our services and how we can help.</p>
+                            </div>
+                        </li>
+                        <li class="wow bounceInUp">
+                            <span>02</span>
+                            <div class="icon">
+                                <img src="~/images/buy.png" alt="" title="">
+                            </div>
+                            <div class="text">
+                                <h6>Choose your subscription</h6>
+                                <p>
+                                    We offer subscription-based services as well as à la carte services. All our services have detailed descriptions. If you aren’t sure what services you might need visit our FAQ page or send us an email and a team member will get back to you.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="wow bounceInUp">
+                            <span>03</span>
+                            <div class="icon">
+                                <img src="~/images/creditcard.png" alt="" title="">
+                            </div>
+                            <div class="text">
+                                <h6>Review your cart & Checkout</h6>
+                                <p>
+                                    Add to cart and use our secured checkout to place order Our secured checkout accepts most debit cards. You’ll receive a confirmation email once your order is placed.
+                                </p>
+                            </div>
+                        </li>
+                        @*<li class="wow bounceInUp">
+                        <span>04</span>
+                        <div class="icon">
+                            <img src="~/images/subscription.png" alt="" title="">
+                        </div>
+                        <div class="text">
+                            <h6>Schedule a call with an attorney.</h6>
+                            <p></p>
+                        </div>
+                    </li>*@
+                        <li class="wow bounceInUp">
+                            <span>04</span>
+                            <div class="icon">
+                                <img src="~/images/customer-service.png" alt="" title="">
+                            </div>
+                            <div class="text">
+                                <h6>Schedule your call with an attorney</h6>
+                                <p>You also have the option to communicate primarily through email. If you don’t schedule the call, an attorney will get back to you within a week. Take a breath, you now have legal support! </p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="tab2" class="tab-content">
+                    <ul>
+                        <li class="active wow bounceInUp">
+                            <span>01</span>
+                            <div class="icon">
+                                <img src="~/images/choose-subscription.png" alt="" title="">
+                            </div>
+                            <div class="text">
+                                <h6>Explore our informative website</h6>
+                                <p>Learn about our services and how we can help.</p>
+                            </div>
+                        </li>
+                        <li class="wow bounceInUp">
+                            <span>02</span>
+                            <div class="icon">
+                                <img src="~/images/buy.png" alt="" title="">
+                            </div>
+                            <div class="text">
+                                <h6>Choose your À la carte services</h6>
+                                <p>
+                                    We offer subscription-based services as well as à la carte services. All our services have detailed descriptions. If you aren’t sure what services you might need visit our FAQ page or send us an email and a team member will get back to you.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="wow bounceInUp">
+                            <span>03</span>
+                            <div class="icon">
+                                <img src="~/images/creditcard.png" alt="" title="">
+                            </div>
+                            <div class="text">
+                                <h6>Review your cart & Checkout</h6>
+                                <p>
+                                    Add to cart and use our secured checkout to place order Our secured checkout accepts most debit cards. You’ll receive a confirmation email once your order is placed.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="wow bounceInUp">
+                            <span>04</span>
+                            <div class="icon">
+                                <img src="~/images/customer-service.png" alt="" title="">
+                            </div>
+                            <div class="text">
+                                <h6>Schedule your call with an attorney</h6>
+                                <p>You also have the option to communicate primarily through email. If you don’t schedule the call, an attorney will get back to you within a week. Take a breath, you now have legal support! </p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div id="snackbar">Scroll Down & Click on Steps to know more detailed description on How it works.</div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var x = document.getElementById("snackbar");
+            x.className = "show";
+            setTimeout(function () { x.className = x.className.replace("show", ""); }, 5000);
+            // add class current to the navigation
+            $("#howitworksNav").addClass("current");
+
+				$('ul.tabs li').click(function(){
+					var tab_id = $(this).attr('data-tab');
+					$('ul.tabs li').removeClass('current');
+					$('.tab-content').removeClass('current');
+					$(this).addClass('current');
+                    $("#" + tab_id).addClass('current');
+                    var x = document.getElementById("snackbar");
+                    x.className = "show";
+                    setTimeout(function () { x.className = x.className.replace("show", ""); }, 5000);
+				});
+
+				$('.service--works .right li').click(function(){
+					$(this).siblings().removeClass('active');
+                    $(this).addClass('active');
+                  
+				});
+			});
+
+    </script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

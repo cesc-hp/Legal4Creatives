@@ -1,0 +1,223 @@
+﻿@model UserServiceViewModel
+@using Evince.Utility
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="carte-services wow fadeIn" style="background-image: url(/images/Services-img-new-grayscale.jpg);">
+    <div class="container">
+        <p data-wow-delay="200ms" class="wow bounceInUp">À La Carte Services</p>      
+        @*<h1 data-wow-delay="600ms" class="h2 wow bounceInUp">Explore what services are right<br /> for your business</h1>*@
+    </div>
+</div>
+
+<!--Explore Services Start here-->
+
+<div class="explore--service row--pad">
+    <div class="container">
+        <h2 class="wow bounceInUp">À La Carte Services</h2>
+        <form asp-action="ServiceCheckout" asp-controller="UserService" method="post" id="serviceUserForm">
+            <div class="explore-acc">
+                @{
+                    int i = 0;
+                    int dOrder = 1;
+                    foreach (var item in Model.CarteServiceDetailList.OrderBy(x => x.IndustryDisplayOrder).GroupBy(x => x.IndustryName))
+                    {
+                        <div class="accordian" id="displayOrder_@dOrder">
+                            <h5 class="wow bounceInUp h6">@item.Key<span></span></h5>
+                            <div class="accordian-content">
+                                <div class="acc-box-main">
+                                    @foreach (CarteServiceViewModel data in item)
+                                    {
+                                        @if (data.IsServiceAlreadyPurchased)
+                                        {
+                                            <div class="box wow bounceInLeft disabled">
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].Id, new { @id = "Id_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].ServiceName, new { @id = "ServiceName_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].Price, new { @id = "Price_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IndustryId, new { @id = "IndustryId_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IndustryName, new { @id = "IndustryName_" + i })
+                                                @Html.CheckBoxFor(x => x.CarteServiceDetailList[i].IsServiceSelected, new { @id = "IsServiceSelected_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IsServiceAlreadyPurchased, new { @id = "IsServiceAlreadyPurchased_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IsPaidService, new { @id = "IsPaidService_" + i })
+                                                <label for="IsServiceSelected_@i">
+                                                    <div class="title">
+                                                        <h6>@data.ServiceName</h6>
+                                                        <div class="icon">
+                                                            <img src="~/images/recording-agreements.png" alt="" title="">
+                                                        </div>
+                                                    </div>
+                                                    <div class="text">
+                                                        @*<p>Lorem ipsum dolor sit amet, consectetur adipiscing </p>*@
+                                                        <a target="_blank" asp-action="GetServiceDescription" asp-controller="UserService" asp-route-serviceId="@data.Id">Click to view description</a>
+                                                        @if (data.IsPaidService == (short)IsPaidService.True)
+                                                        {
+                                                            @if (string.IsNullOrEmpty(data.AlternatePriceText))
+                                                            {
+                                                                <span>$@data.Price</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span>$@data.Price @data.AlternatePriceText</span>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Free</span>
+                                                        }
+
+                                                    </div>
+                                                    <div class="select">
+                                                        Purchased
+                                                        <span></span>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="box wow bounceInLeft ">
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].Id, new { @id = "Id_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].ServiceName, new { @id = "ServiceName_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].Price, new { @id = "Price_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IndustryId, new { @id = "IndustryId_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IndustryName, new { @id = "IndustryName_" + i })
+                                                @Html.HiddenFor(x => x.CarteServiceDetailList[i].IsPaidService, new { @id = "IsPaidService_" + i })
+                                                @Html.CheckBoxFor(x => x.CarteServiceDetailList[i].IsServiceSelected, new { @id = "IsServiceSelected_" + i })
+
+                                                <label for="IsServiceSelected_@i">
+                                                    <div class="title">
+                                                        <h6>@data.ServiceName</h6>
+                                                        <div class="icon">
+                                                            <img src="~/images/recording-agreements.png" alt="" title="">
+                                                        </div>
+                                                    </div>
+                                                    <div class="text">
+                                                        @*<p>Lorem ipsum dolor quam a massa volutpat consequat.</p>*@
+                                                        <a target="_blank" asp-action="GetServiceDescription" asp-controller="UserService" asp-route-serviceId="@data.Id">Click to view description</a>
+
+                                                        @if (data.IsPaidService == (short)IsPaidService.True)
+                                                        {
+                                                            @if (string.IsNullOrEmpty(data.AlternatePriceText))
+                                                            {
+                                                                <span>$@data.Price</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span>$@data.Price @data.AlternatePriceText</span>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Free</span>
+                                                        }
+                                                    </div>
+                                                    <div class="select">
+                                                        Select now
+                                                        <span></span>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                        }
+                                        i++;
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                        dOrder++;
+                    }
+
+                }
+            </div>
+            <div class="text-center acc-btn wow bounceInUp">
+                <input id="serviceCheckoutBtn" type="button" title="Proceed to checkout" class="btn blackbg" value="Proceed To Checkout" />
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<div id="modalDisclaimer">
+    <div class="modalPopup">
+        <div class="modalContent">
+            <h2>Disclaimer</h2>
+            <p>The materials available on this website may not constitute complete legal documents if you do not fill out all the bracketed areas as instructed. You should consult with an attorney to obtain advice with respect to any particular issue or problem. Use of and access to this website or any of the e-mail links contained within the site do not create an attorney-client relationship between an attorney and the user or browser. The opinions expressed at or through this site are the opinions of the individual author and may not reflect the opinions of the firm or any individual attorney.</p>
+            <button class="btn black" id="agreeButton"><div>I Agree</div><span></span></button>
+        </div>
+    </div>
+</div>
+<div style="display:none;"><img src="/images/carte-services-banner.jpg" alt="" title=""></div>
+
+
+
+<!--Explore Services End here-->
+<!--Main ends here-->
+
+@section Scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            window.onload = function () {
+                document.getElementById('agreeButton').onclick = function () {
+                    document.getElementById('modalDisclaimer').style.display = 'none'
+                };
+            };
+
+            // add active class to display order 1
+            $("#displayOrder_1").addClass("active");
+
+            // add class current to the navigation
+            $("#servicesNav").addClass("current");
+
+            $('.accordian > h5').click(function () {
+                setTimeout(() => {
+                    $('body, html').animate({
+                        scrollTop: $(this).offset().top
+                    }, 500)
+                }, 500)
+                $(this).parent('div').toggleClass('active');
+                $(this).parent('div').siblings().removeClass('active');
+                $(this).next('div').slideToggle();
+                $(this).parent('div').siblings().find('.accordian-content').slideUp();
+            });
+
+            $("#serviceCheckoutBtn").click(function () {
+
+                var isUserAuthenticate = "@User.Identity.IsAuthenticated";
+                if (isUserAuthenticate == "True") {
+                    if ($("#serviceUserForm input:checkbox:checked").length > 0) {
+                        // any one is checked
+                        $("#serviceUserForm").submit();
+                    }
+                    else {
+                        swal({
+                            title: "Invalid",
+                            text: "Please select any service to proceed checkout",
+                            type: "warning",
+                            confirmButtonColor: "black",
+                            confirmButtonText: "Ok",
+                        });
+                        return false;
+                    }
+                }
+                else {
+                    swal({
+                        title: "Invalid",
+                        text: "Please Login to Proceed Checkout",
+                        type: "warning",
+                        confirmButtonColor: "black",
+                        confirmButtonText: "Ok",
+                    });
+                    return false;
+                }
+
+            });
+
+        });
+    </script>
+}
+
+
+

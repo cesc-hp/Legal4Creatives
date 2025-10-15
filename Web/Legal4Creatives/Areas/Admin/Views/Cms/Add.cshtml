@@ -1,0 +1,115 @@
+﻿@model CmsViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item"><a asp-controller="Cms" asp-action="Index">CMS</a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+            <form asp-controller="Cms" asp-action="Add" method="post" id="cmsForm">
+                <div class="clearfix"></div>
+                <input asp-for="Id" type="hidden" class="form-control" />
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @if (string.IsNullOrWhiteSpace(Model.Id))
+                            {
+                                <label asp-for="Key" class="control-label"></label><em class="required text-danger">* </em>
+                                <input asp-for="Key" class="form-control" />
+                                <span asp-validation-for="Key" class="text-danger"></span>
+                            }
+                            else
+                            {
+                                <label asp-for="Key" class="control-label"></label><em class="required text-danger">* </em>
+                                <input asp-for="Key" class="form-control" readonly="readonly" />
+                                <span asp-validation-for="Key" class="text-danger"></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Title" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="MetaKeyword" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="MetaKeyword" class="form-control" />
+                            <span asp-validation-for="MetaKeyword" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="MetaDescription" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="MetaDescription" class="form-control" />
+                            <span asp-validation-for="MetaDescription" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @if (!string.IsNullOrEmpty(Model.Id))
+                            {
+                                <label asp-for="Status" class="control-label"></label>
+                                <select disabled asp-for="Status" asp-items="@ViewBag.StatusList" class="form-control"></select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            }
+                            else
+                            {
+                                <label asp-for="Status" class="control-label"></label>
+                                <select asp-for="Status" asp-items="@ViewBag.StatusList" class="form-control"></select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Content" class="control-label"></label><em class="required">* </em>
+                            <textarea asp-for="Content" class="form-control ckeditor trim-input"></textarea>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ln_solid"></div>
+                <div class="tile-footer">
+                    <button class="btn btn-primary btnCmsSubmit" type="button">Submit</button>
+                    <a class="btn btn-secondary btnCmsCancel" asp-action="Index"><i class="fa fa-fw fa-lg fa-times-circle"></i>Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/Admin/js/plugins/ckeditor/ckeditor.js"></script>
+    <script>
+        $(document).on("click", ".btnCmsSubmit", function () {
+            if ($("#cmsForm").valid()) {
+                $(".btnCmsSubmit").attr("disabled", true);
+                $(".btnCmsCancel").removeAttr('href');
+                $("#cmsForm").submit();
+            }
+        });
+        fnActiveMenuLink('#cms-menu');</script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

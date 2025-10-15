@@ -1,0 +1,57 @@
+﻿.dataTables_wrapper {
+    overflow:hidden;
+}
+
+
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: white;
+    z-index: 9999;
+    opacity: 0.8;
+    filter: alpha(opacity=80);
+    -moz-opacity: 0.8;
+    min-height: 100%;
+    width: 100%;
+    display: block
+}
+
+    .page-loader .dual-ring {
+        display: inline-block;
+        width: 80px;
+        height: 80px;
+    }
+
+        .page-loader .dual-ring:after {
+            content: " ";
+            display: block;
+            width: 64px;
+            height: 64px;
+            margin: 8px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            border-color: black transparent black transparent;
+            animation: dual-ring 1.2s linear infinite;
+        }
+
+@keyframes dual-ring {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.page-loader .centered {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.dataTables_scroll {
+    margin-bottom:5px;
+}

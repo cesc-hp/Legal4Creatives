@@ -1,0 +1,461 @@
+﻿@model List<SubscriptionListViewModel>
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!--Banner starts here-->
+
+<div class="home--banner">
+    <div class="home--slider">
+        <ul>
+            <li>
+                <div class="img wow slideInLeft">
+                    <img src="~/images/banner-new-slide1.jpg" alt="legal 4 creative image slider" title="legal 4 creative image slider">
+                </div>  
+                <div class="container">
+                    <h2 class="wow slideInUp" data-wow-delay="1000ms">L4C was created for creatives, by creatives</h2>
+                    <div class="wow slideInUp button" data-wow-delay="2000ms">
+                        <a asp-action="Index" asp-controller="UserSubscription" title="Get started with Legal 4 Creatives" class="btn whitebg"><div>Learn More</div><span></span></a>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="img wow">
+                    <img src="~/images/banner-new-slide2.jpg" alt="legal 4 creative image slider" title="legal 4 creative image slider">
+                </div>
+                <div class="container">
+                    <h2 class="wow" data-wow-delay="1000ms">We offer cost-effective subscriptions and contract templates</h2>
+                    @*<h2 class="wow" data-wow-delay="1000ms">Extending cost-effective subscriptions, individual services</h2>*@
+                    <div class="wow button" data-wow-delay="2000ms">
+                        <a asp-action="Index" asp-controller="UserSubscription" title="Get started with Legal 4 Creatives" class="btn whitebg"><div>Learn More</div><span></span></a>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="img wow">
+                    <img src="~/images/banner-new-slide3.jpg" alt="legal 4 creative image slider" title="legal 4 creative image slider">
+                </div>
+                <div class="container">
+                    <h2 class="wow" data-wow-delay="1000ms">Affordable legal services for creatives</h2>
+                    <div class="wow button" data-wow-delay="2000ms">
+                        <a asp-action="Index" asp-controller="UserSubscription" title="Get started with Legal 4 Creatives" class="btn whitebg"><div>Learn More</div><span></span></a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="slide-status-numbers wow bounceInLeft" data-wow-delay="2500ms">
+        <span>01</span><span>03</span>
+    </div>
+    <div class="scrollToNext wow bounceInUp" data-wow-delay="2500ms">
+        <a href="#about" title=""><img src="~/images/scroll-next.png" alt="" title=""></a>
+    </div>
+    <div class="home--social wow bounceInRight" data-wow-delay="2500ms">
+        <ul>
+            <li><a target="_blank" href="https://twitter.com/legal4creatives/" title="twitter Legal 4 Creatives"><i class="fab fa-twitter"></i></a></li>
+            <li><a target="_blank" href="https://www.linkedin.com/" title="linkedin Legal 4 Creatives"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a target="_blank" href="https://www.instagram.com/legal4creatives/" title="instagram Legal 4 Creatives"><i class="fab fa-instagram"></i></a></li>
+            <li><a target="_blank" href="https://www.facebook.com/Legal-4-Creatives-110723517869341" title="facebook Legal 4 Creatives"><i class="fab fa-facebook-f"></i></a></li>
+            <li>Follow Us</li>
+        </ul>
+    </div>
+</div>
+
+<!--Banner End here-->
+<!--About Us Start here-->
+
+<div id="about" class="abouts-us row--pad">
+    <div class="container">
+        <div class="abouts-us-inner d-flex align-items-center flex-wrap">
+            <div class="abouts-us-img col50 wow bounceInLeft">
+                <img class="on-hover_img" src="~/images/about-home-section-new-color.jpg" alt="About Legal 4 Creatives" title="About Legal 4 Creatives">
+            </div>
+            <div class="abouts-us-content col50 wow bounceInRight">
+                <div class="title-style">
+                    <h6>ABout Us</h6>
+                    @*<h2>What's Is Legal 4 Creatives?</h2>*@
+                      <h2>What Is Legal4Creatives</h2>
+                </div>
+                <div class="lead--content">
+                    <p>Legal 4 Creatives is a next-generation legal service focused on the needs of independent creatives, artists and entrepreneurs. Our experienced attorneys take an informed, tech-savvy and modern approach to protecting your creative endeavors.</p>
+                    <p>We offer subscription-based plans, package deals, as well as à la carte services, tailored to your creative, legal needs.</p>
+                </div>
+                <div class="abouts-us-list lead--content">
+                    <ul>
+                        <li>Time after time, our attorneys have helped creative clients get out of tricky situations.</li>
+                        <li>Created for creatives by creatives, our mission is to make attaining legal support stress free. </li>
+                    </ul>
+                </div>
+                <div class="aboutUs-viewmore">
+                    <a asp-action="AboutUs" asp-controller="Home" class="btn black"><div>Learn More</div><span></span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--About Us End here-->
+<!--Plan Section Start here-->
+
+<div class="plan--section row--pad blackBg">
+    <div class="container">
+        <div class="title-style">
+            <h2>Choose Your Subscription Plan</h2>
+        </div>
+        <div class="plan--listing">
+            <ul class="d-flex flex-row flex-wrap">
+                <li class="wow bounceInLeft">
+                    <div class="top">
+                    </div>
+                    <div class="middle">
+                        <ul>
+                            <li class='src' data-match-height="groupName1">Phone Calls w/ Attorney</li>
+                            <li class='src' data-match-height="groupName2">Review of Contract</li>
+                        </ul>
+                    </div>
+                    <div class="bottom">
+                        <a asp-action="Index" asp-controller="UserSubscription" class="btn"><div>More &nbsp;&nbsp;<i class="fa fa-plus" aria-hidden="true" style="font-size:13px;"></i></div><span></span></a>
+                    </div>
+                </li>
+                @foreach (var subscriptionItem in Model)
+                {
+                    <li class="wow bounceInRight parentbtn" data-wow-delay="400ms">
+                        <div class="top">
+                            <h6>@subscriptionItem.SubsriptionName</h6>
+                            <h3>$@subscriptionItem.Amount <span>/Month</span></h3>
+                        </div>
+                        <div class="middle">
+                            <ul class="listIcon">
+                                @if (subscriptionItem.NumberOfPhoneCalls.ToLower() == "one")
+                                {
+                                   <li class="desc" data-target="Phone Calls w/ Attorney" data-match-height="groupName1"><i class="fas fa-check"></i> @subscriptionItem.NumberOfPhoneCalls  @subscriptionItem.NumberOfMins min call</li>
+                                }
+                                else
+                                {
+                                    <li class="desc" data-target="Phone Calls w/ Attorney" data-match-height="groupName1" ><i class="fas fa-check"></i> @subscriptionItem.NumberOfPhoneCalls  @subscriptionItem.NumberOfMins min calls</li>
+                                }
+                                <li class="desc" data-target="Review of Contract" data-match-height="groupName2"><i class="fas fa-check"></i> Up to @subscriptionItem.NumberOfContractReview Pages </li>
+                            </ul>
+                        </div>
+                        <div class="bottom">
+                            <a asp-action="Index" asp-controller="UserSubscription" class="btn"><div>Add To Cart</div><span></span></a>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!--Plan Section End here-->
+<!--Service Section Start here-->
+
+<div class="services--section row--pad clearfix">
+    <div class="container">
+        <div class="services-slider wow bounceInLeft">
+            <div><h4>We work with you to make sure nothing falls between the legal cracks</h4></div>
+            <div><h4>We offer a wide range of services.</h4></div>
+            <div><h4>Download a customizable template that suits your business's needs.</h4></div>
+        </div>
+        <div class="services-links  wow bounceInRight">
+            <ul>
+                <li>
+                    <a asp-action="Index" asp-controller="UserService" title="">
+                        <div class="icon">
+                            <img src="~/images/law-consultation.png" alt="" title="">
+                        </div>
+                        <div class="text">
+                            <span class="number">01</span>
+                            <h5>Non-Disclosure Agreement</h5>
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a asp-action="Index" asp-controller="UserService" title="">
+                        <div class="icon">
+                            <img src="~/images/contract-review.png" alt="" title="">
+                        </div>
+                        <div class="text">
+                            <span class="number">02</span>
+                            <h5>Contract Review</h5>
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a asp-action="Index" asp-controller="UserService" title="">
+                        <div class="icon">
+                            <img src="~/images/llc-company-formation.png" alt="" title="">
+                        </div>
+                        <div class="text">
+                            <span class="number">03</span>
+                            <h5>Setting up a Company</h5>
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a asp-action="Index" asp-controller="UserService" title="">
+                        <div class="icon">
+                            <img src="~/images/trademarks.png" alt="" title="">
+                        </div>
+                        <div class="text">
+                            <span class="number">04</span>
+                            <h5>Trademarks</h5>
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+            <div class="services-links-more">
+                <a asp-action="Index" asp-controller="UserService" class="btn black"><div>View All</div><span></span></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Service Section End here-->
+<!--Target Section Start here-->
+
+<div class="target--section row--pad clearfix">
+    <div class="container">
+        <div class="title wow bounceInLeft">
+            <h2>Who Legal 4 Creatives is for</h2>
+        </div>
+        <div class="text wow bounceInRight">
+            L4C is for all creatives. No matter what it is you create, we’re here to support your creative endeavors. Explore our website to learn in what ways you may need legal support.
+        </div>
+    </div>
+    <div class="target--slider clearfix wow bounceInUp">
+        <ul>
+            <li>
+                <div class="box">
+                    <img src="~/images/talent-img-new.png" alt="" title="">
+                    <div class="box-text">
+                        <div>
+                            <h5>Talent/Model</h5>
+                            <p>Talent Agreement</p>
+                            <p>Brand & Influencer Contract</p>
+                            <p>Social Media Management Contract</p>
+                            <div class="box-button">
+                                <a asp-action="Index" asp-controller="UserService" class="btn"><div>View All</div><span></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-title">Talent</div>
+            </li>
+            <li>
+                <div class="box">
+                    <img src="~/images/artist-new-img.jpg" alt="" title="">
+                    <div class="box-text">
+                        <div>
+                            <h5>Artist</h5>
+                            <p>Option Agreements</p>
+                            <p>Setting up Prod Co</p>
+                            <p>Setting up Publishing Co</p>
+                            <div class="box-button">
+                                <a asp-action="Index" asp-controller="UserService" class="btn"><div>View All</div><span></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-title">Independent Artists</div>
+            </li>
+            <li>
+                <div class="box">
+                    <img src="~/images/startup-img-new.jpg" alt="" title="">
+                    <div class="box-text">
+                        <div>
+                            <h5>Startups</h5>
+                            <p>Work for Hire Contract</p>
+                            <p>Service Provider Agreement</p>
+                            <p>Independent Contractor Agreement</p>
+                            <div class="box-button">
+                                <a asp-action="Index" asp-controller="UserService" class="btn"><div>View All</div><span></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-title">Startups</div>
+            </li>
+            <li>
+                <div class="box">
+                    <img src="~/images/music-img-new.jpg" alt="Music Industry" title="Music Industry">
+                    <div class="box-text">
+                        <div>
+                            <h5>Music</h5>
+                            <p>Recording Agreements</p>
+                            <p>Producer Agreements</p>
+                            <p>Split sheets</p>
+                            <div class="box-button">
+                                <a asp-action="Index" asp-controller="UserService" class="btn"><div>View All</div><span></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-title">Music</div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!--Target Section End here-->
+<!--Quote Section Start here-->
+
+<div class="quote--section row--pad clearfix">
+    <div class="container">
+        <div class="quote-slider-main">
+            <div class="quote--slider">
+                <div class="quote--slide">
+                    <div class="quote--slider-img wow bounceInLeft">
+                        @*<img src="~/images/testinomial_img2.png" alt="" title="">*@
+                    </div>
+                    <div class="quote--slider-content wow bounceInRight">
+                        <div>
+                            <img src="~/images/quote-icon.png" alt="" title="">
+                        </div>
+                        <h5>L4C is a brilliant tool. I didn’t even realize the types of legal support I needed. They anticipate things before they happen, and always make helpful recommendations in terms of how to protect yourself and which services are the right fit for your needs and goals. </h5>
+                        <h6>Anette P.</h6>
+                        <p>Eye Lash Tech/Studio Owner</p>
+                    </div>
+                </div>
+                <div class="quote--slide">
+                    <div class="quote--slider-img wow bounceInLeft">
+                        @*<img src="~/images/testinomial_img1.png" alt="" title="">*@
+                    </div>
+                    <div class="quote--slider-content wow bounceInRight">
+                        <div>
+                            <img src="~/images/quote-icon.png" alt="" title="">
+                        </div>
+                        <h5>L4C’s attorneys think legal, so you don’t have to. The business side of art has always given me anxiety. L4C’s attorneys cover things you would have never thought to consider, and make the entire experience stress-free.</h5>
+                        <h6>Justin J.</h6>
+                        <p>Visual Artist</p>
+                    </div>
+                </div>
+                <div class="quote--slide">
+                    <div class="quote--slider-img wow bounceInLeft">
+                        @*<img src="~/images/testinomial_img3.png" alt="" title="">*@
+                    </div>
+                    <div class="quote--slider-content wow bounceInRight">
+                        <div>
+                            <img src="~/images/quote-icon.png" alt="" title="">
+                        </div>
+                        <h5>I’m so grateful to have come across L4C. I’ve heard such horrifying stories about up and coming influencers being taken advantage of, being tricked into singing contracts you may regret later and so much more. I can’t even begin to explain what a relief it’s been having such supportive attorneys looking out for me.</h5>
+                        <h6>Michael E.</h6>
+                        <p>Fitness Influencer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="quote-slider-dots"></div>
+        </div>
+    </div>
+</div>
+
+<!--Quote Section End here-->
+@section Scripts{
+<script type="text/javascript">
+    $(document).ready(function () {
+        // add class current to the navigation
+        $("#homeNav").addClass("current");
+
+        var $el = $('.home--slider > ul');
+        var $status = $('.slide-status-numbers');
+        $el.slick({
+            dots: true,
+            arrows: false,
+            infinite: false,
+            speed: 0,
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            fade: true,
+            autoplay: true,
+            autoplaySpeed: 12000,
+        });
+
+        $el.on('afterChange', function (event, slick, currentSlide) {
+            $(".img, h2, .button").css({ 'animation-name': '', });
+            $('.img').removeClass('slideInLeft');
+            $('h2, .button').removeClass('slideInUp');
+            $('.img, h2, .button').addClass('animated');
+            $(slick.$slides[currentSlide]).find('.img').addClass('slideInLeft');
+            $(slick.$slides[currentSlide]).find('h2').addClass('slideInUp');
+            $(slick.$slides[currentSlide]).find('.button').addClass('slideInUp');
+        });
+
+        $el.on('init reInit afterChange', function (event, slick, currentSlide, nextSlide) {
+            var i = (currentSlide ? currentSlide : 0) + 1;
+            $status.html('<span>0' + i + '</span>' + '<span>0' + slick.slideCount + '</span>');
+        });
+
+        $('.services--section .services-slider').slick({
+            dots: false,
+            arrows: true,
+            infinite: false,
+            speed: 300,
+            slidesToShow: 1,
+            slidesToScroll: 1,
+        });
+
+        $('.target--section .target--slider ul').slick({
+            dots: true,
+            arrows: true,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 2,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 3000,
+            centerMode: true,
+            centerPadding: '400px',
+            responsive: [
+                {
+                    breakpoint: 1500,
+                    settings: {
+                        centerPadding: '270px',
+                    }
+                },
+                {
+                    breakpoint: 1025,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        centerPadding: '250px',
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        centerPadding: '50px',
+                    }
+                },
+                {
+                    breakpoint: 481,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        centerPadding: '30px',
+                    }
+                }
+            ]
+        });
+
+        $('.quote--section .quote--slider').slick({
+            dots: true,
+            arrows: true,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 3000,
+            appendDots: $('.quote-slider-dots'),
+        });
+
+    });
+       
+</script>
+}

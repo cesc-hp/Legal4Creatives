@@ -1,0 +1,70 @@
+﻿@using Evince.Utility
+@{
+    ViewData["Title"] = "Faq Management";
+}
+
+<div class="app-title">
+    <div>
+        <h1>
+            <i class="fa fa fa-envelope-open"></i> NewsLetter Subscriptions
+        </h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb side">
+        <li class="breadcrumb-item">
+            <a asp-area="@AreaConstants.AdminArea" asp-controller="Dashboard" asp-action="Index" class="black"><i class="fa fa-home"></i></a>
+        </li>
+        <li class="breadcrumb-item active">
+            <a href="#">NewsLetter Subscriptions</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div class="tile-body">
+                <div class="tile-title-w-btn">
+                    <h3 class="title"></h3>
+                    <p>
+                        <a href="javascript:void(0)" onclick="exportdata()" class="btn btn-primary btn-flat"><i class="fa fa-lg fa-file-excel-o"></i> Export</a>
+                    </p>
+                </div>
+                <div class="table-responsive">
+                    <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+                    <table class="table table-hover table-bordered" id="NewsLetterDataTable">
+                        <thead>
+                            <tr>
+                                <th width="59%">Email</th>
+                                <th width="15%">Status </th>
+                                <th width="10%" class="text-center">Action</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-control form-filter input-sm" name="Email" placeholder="Email">
+                                </td>
+                                <td>
+                                    <select class="form-control form-filter input-sm" name="
+                                            Status" asp-items="@ViewBag.StatusList">
+                                        <option value="">--Select--</option>
+                                    </select>
+                                </td>
+                                <td class="text-center">
+                                    <a class="text-primary text-bold filter-submit"><i class="fa fa-search fa-lg"></i></a>&nbsp; | &nbsp;
+                                    <a class="text-primary text-bold filter-cancel"><i class="fa fa-times-rectangle fa-lg"></i></a>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/Admin/js/pages/newsletter.js"></script>
+    <script>
+        fnActiveMenuLink('#newsletter-menu');
+    </script>
+    <script src="~/Admin/js/json_to_csv.js"></script>
+}

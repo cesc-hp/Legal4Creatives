@@ -1,0 +1,223 @@
+﻿@model BusinessFormationUserDataViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <form>
+                <h5>LLC Application Details</h5>
+                <br />
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Limited Liability Company </label> <em class="required text-danger">* </em>
+                            <input asp-for="Llcname" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">LLC Identifier (This will be added to the end of the proposed Name)</label> <em class="required text-danger">* </em>
+                            <select asp-for="LLCidentifier" asp-items="@ViewBag.LLCIdentifier" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+                <h6>Business Address</h6>
+                <label>Initial Street Address of the Designated Office in California</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Street Address</label> <em class="required text-danger">* </em>
+                            <input asp-for="IsaStreetAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">City</label> <em class="required text-danger">* </em>
+                            <input asp-for="IsaCity" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">State</label> <em class="required text-danger">* </em>
+                            <input asp-for="IsaState" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Zip/Postal Code</label> <em class="required text-danger">* </em>
+                            <input asp-for="IsaZipPostalCode" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Initial Mailing Address</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Street Address</label> <em class="required text-danger">* </em>
+                            <input asp-for="ImaStreetAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">City</label> <em class="required text-danger">* </em>
+                            <input asp-for="ImaCity" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">State</label> <em class="required text-danger">* </em>
+                            <input asp-for="ImaState" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Zip/Postal Code</label> <em class="required text-danger">* </em>
+                            <input asp-for="ImaZipPostalCode" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Service Of Process</h6>
+                <label>An Agent for Service of Process is responsible for accepting legal documents (e.g. service of process, lawsuits, other types of legal notices, etc.) on behalf of the LLC. Select either Individual OR California Registered Corporate Agent (1505).</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">User Selection for Service of Process</label> <em class="required text-danger">* </em>
+                            <input asp-for="TypeOfProcess" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Service Process - Individual</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">First and Last Name</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualFirstLastName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Street Address</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualStreetAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">City</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualCity" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">State</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualState" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Zip/Postal Code</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualZipPostalCode" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Service Process - California Registered Corporate Agent (1505)</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">California Registered Corporate Agent Information</label> <em class="required text-danger">* </em>
+                            <textarea asp-for="AgentInformation" class="form-control"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Management Structure</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">User Selected LLC Management Structure</label> <em class="required text-danger">* </em>
+                            <select asp-for="LLCmanagementStructure" asp-items="@ViewBag.LLCManagementStructureList" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Organizer Electronic Signature</h6>
+                <label>Enter the Organizer Name and Organizer Email where submission status updates will be sent. Only one Organizer is required.</label>
+                <label>By typing your name below, you acknowledge that you are electronically signing this document as the organizer of the LLC and that all information is true and correct.</label>
+                <label>The LLC being formed may NOT be listed as the Organizer. Please refer to the filing tips above for further information.</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Organizer Name</label> <em class="required text-danger">* </em>
+                            <input asp-for="OrganizerName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Organizer Email</label> <em class="required text-danger">* </em>
+                            <input asp-for="OrganizerEmail" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Organizer Re Enter Email</label> <em class="required text-danger">* </em>
+                            <input asp-for="OrganizerReEnterEmail" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>File Date</h6>
+                <label>The default File Date will be the date the submission is received by the Secretary of State in fileable order. However, you may specify a Future File Date not to exceed 90 days in the future.</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Is User would like a future file Date</label> <em class="required text-danger">* </em>
+                            <select asp-for="IsFutureFileDateSelect" asp-items="@ViewBag.FutureFileDateSelectionList" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Future File Date</label> <em class="required text-danger">* </em>
+                            <input asp-for="LLCFutureFileDateString" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Application Form Submit Detail</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Status</label> <em class="required text-danger">* </em>
+                            <input type="text" value="Submitted" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Submitted On</label> <em class="required text-danger">* </em>
+                            <input asp-for="CreatedOnDateString" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+
+        fnActiveMenuLink('#userFormDetail-menu');</script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

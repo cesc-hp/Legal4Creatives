@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    @*<meta name="viewport" content="width=device-width, initial-scale=1">*@
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0" />
+    <!-- Main CSS-->
+    @*<link rel="icon" href="~/images/favicon.png" type="image/x-icon" sizes="64x64" />*@
+    <link rel="stylesheet" type="text/css" href="~/Admin/css/main.css">
+    <!-- Font-icon css-->
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>@ViewData["Title"]- Admin Panel</title>
+</head>
+<body>
+    <section class="material-half-bg">
+        <div class="cover"></div>
+    </section>
+    <section class="login-content">
+        <div class="logo">
+            <img src="~/Admin/images/legal4creative_logo.png" alt="logo" />
+        </div>
+        @RenderBody()
+    </section>
+
+    <script src="~/Admin/js/jquery-3.3.1.min.js"></script>
+    <script src="~/Admin/js/popper.min.js"></script>
+    <script src="~/Admin/js/bootstrap.min.js"></script>
+    <script src="~/Admin/js/main.js"></script>
+    <!-- The javascript plugin to display page loading on top-->
+    <script src="~/Admin/js/plugins/pace.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

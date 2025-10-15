@@ -1,0 +1,60 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="app-title">
+    <div>
+        <h1><i class="fa fa-dashboard"></i> Dashboard</h1>
+    </div>
+</div>
+<div class="row dash-footer">
+    <div class="col-md-6 col-lg-6">
+        <a asp-area="admin" asp-controller="User" asp-action="Index">
+            <div class="widget-small danger coloured-icon">
+                <i class="icon fa fa-building-o fa-3x"></i>
+                <div class="info">
+                    <h4>Total Users</h4>
+                    <p><b>@Model.TotalUsers</b></p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-6">
+        <a asp-area="admin" asp-controller="UserSubscriptionDetail" asp-action="Index">
+            <div class="widget-small info coloured-icon">
+                <i class="icon fa fa-users fa-3x"></i>
+                <div class="info">
+                    <h4>Total Subscribed Users</h4>
+                    <p><b>@Model.TotalUserPurchaseSubscriptions</b></p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-6">
+        <a asp-area="admin" asp-controller="UserFormDetail" asp-action="Index">
+            <div class="widget-small warning coloured-icon">
+                <i class="icon fa fa-credit-card-alt fa-3x"></i>
+                <div class="info">
+                    <h4>Total Users Purchased Form Services</h4>
+                    <p><b>@Model.TotalUserPurchaseFormServices</b></p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-6">
+        <a asp-area="admin" asp-controller="UserServiceDetail" asp-action="Index">
+            <div class="widget-small warning coloured-icon">
+                <i class="icon fa fa-credit-card-alt fa-3x"></i>
+                <div class="info">
+                    <h4>Total Users Purchased Template Services</h4>
+                    <p><b>@Model.TotalUserPurchaseTemplateServices</b></p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+@section Scripts{
+    <script>fnActiveMenuLink('#dashboard-menu');</script>
+
+}

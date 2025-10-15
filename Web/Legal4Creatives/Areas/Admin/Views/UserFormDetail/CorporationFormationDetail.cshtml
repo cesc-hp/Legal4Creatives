@@ -1,0 +1,194 @@
+﻿@model CorporationFormationUserDetailViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <form>
+                <h5>Corporation Formation User Application Detail</h5>
+                <br />
+                <label>The purpose of the corporation is to engage in any lawful act or activity for which a corporation may be organized under the General Corporation Law of California other than the banking business, the trust company business or the practice of a profession permitted to be incorporated by the California Corporations Code.</label>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <label class="control-label">Is User Confirmed Corporation Purpose Statement (The Purpose Statement cannot be change)</label> <em class="required text-danger">* </em>
+                            <input asp-for="IsStatementConfirmed" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <label> The proposed name will appear on the record of California Secretary of State exactly as entered. The Corp Formation Online performs a preliminary name check for exact name matches.  Once submitted, a final name review determination will be performed. </label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">Corporation Name</label> <em class="required text-danger">* </em>
+                            <input asp-for="CorporationName" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Business Address</h6>
+                <label>Initial Street Address of the Designated Office in California</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Street Address</label> <em class="required text-danger">* </em>
+                            <input asp-for="IsaStreetAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">City</label> <em class="required text-danger">* </em>
+                            <input asp-for="IsaCity" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Country</label> <em class="required text-danger">* </em>
+                            <input asp-for="IsaCountry" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Initial Mailing Address</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Street Address</label> <em class="required text-danger">* </em>
+                            <input asp-for="ImaStreetAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">City</label> <em class="required text-danger">* </em>
+                            <input asp-for="ImaCity" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Country</label> <em class="required text-danger">* </em>
+                            <input asp-for="ImaCountry" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Service Of Process</h6>
+                <label>An Agent for Service of Process is responsible for accepting legal documents (e.g. service of process, lawsuits, other types of legal notices, etc.) on behalf of the LLC. Select either Individual OR California Registered Corporate Agent (1505).</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">User Selection for Service of Process</label> <em class="required text-danger">* </em>
+                            <input asp-for="CorportationTypeOfServiceProcess" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Service Process - Individual</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">First and Last Name</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualFirstLastName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Street Address</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualStreetAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">City</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualCity" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">State</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualState" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Zip/Postal Code</label> <em class="required text-danger">* </em>
+                            <input asp-for="IndividualZipPostalCode" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Service Process - California Registered Corporate Agent (1505)</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">California Registered Corporate Agent Information</label> <em class="required text-danger">* </em>
+                            <textarea asp-for="AgentInformation" class="form-control"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Shares and File Date</h6>
+                <label>Enter the total number of shares the corporation is authorized to issue.<em class="required text-danger">* </em></label>
+                <label>Do not leave blank or enter zero (0). The corporation is authorized to issue only one class of shares of stock.</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>The total number of shares the corporation is authorized to issue is<em class="required text-danger">* </em></label>
+                            <input type="number" asp-for="TotalNumberOfShares" placeholder="eg. 23" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>File Date</label>
+                <label>The File Date will be the date the submission is received by the Secretary of State in fileable order.  The filing will become effective as of the date submitted. However, you may specify a Future File Date not to exceed 90 days in the future.</label>
+                <label>Current Date (Most Common) - Document is immediately reviewed and filed.</label>
+                <label>Future File Date - Document will be held and filed on future file date specified.</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">User Selected Filling Date Option</label> <em class="required text-danger">* </em>
+                            <select asp-for="FillingDateSelection" asp-items="@ViewBag.DateFillingSelectionList" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Future File Date</label> <em class="required text-danger">* </em>
+                            <input asp-for="CorporationFutureFileDate" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+                <label>Note: All submissions and file dates are subject to review and approval by the Secretary of State.</label>
+                <br />
+                <label>Application Form Submit Detail</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Status</label> <em class="required text-danger">* </em>
+                            <input type="text" value="Submitted" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Submitted On</label> <em class="required text-danger">* </em>
+                            <input asp-for="CreatedOnDateString" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+
+        fnActiveMenuLink('#userFormDetail-menu');</script>
+}

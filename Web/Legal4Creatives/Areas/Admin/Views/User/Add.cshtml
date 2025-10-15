@@ -1,0 +1,390 @@
+﻿@model UserViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<script src="~/Admin/js/jquery-3.3.1.min.js"></script>
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item"><a asp-controller="User" asp-action="Index">User Management</a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+            <form asp-controller="User" asp-action="add" method="post" id="UserForm" enctype="multipart/form-data" onsubmit="return Validate(this);">
+                <input type="hidden" asp-for="Id" />
+                <div class="clearfix"></div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Profile Image</label>
+                            <input type="file" asp-for="Image" class="form-control-file" accept=".png,.jpg,.jpeg" />
+                            <span><i><b>Allowed extensions are:  .png,  .jgp and .jpeg</b></i></span><br />
+                            <span asp-validation-for="Image" class="profilimage-error text-danger"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="col-md-2">
+                            <input asp-for="ProfileImage" hidden />
+                            @if (Model.ProfileImage != null)
+                            {
+                                <div id="userprofile" style="display:block">
+                                    <img src="@Model.ProfileImage" id="profilepath" style="border-radius:45px; width:80px; height:80px;" />
+                                    <a class="btnDelete" id="@Model.Id"><i class="fa fa-trash fa-lg text-danger"></i></a>
+                                </div>
+                                <div id="defaultprofile" style="display:none">
+                                    <img src="~/Admin/images/Deafult-Profile-Pitcher.png" id="profilepath" style="border-radius:45px; width:80px; height:80px;" />
+                                </div>
+                            }
+                            else
+                            {
+                                <img src="~/Admin/images/Deafult-Profile-Pitcher.png" id="profilepath" style="border-radius:45px; width:80px; height:80px;" />
+                            }
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="FirstName" class="control-label"></label> <em class="required text-danger">* </em>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="LastName" class="control-label"></label> <em class="required text-danger">* </em>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="Email" class="control-label"></label> <em class="required text-danger">* </em>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="PhoneNumber" class="control-label"></label> <em class="required text-danger">* </em>
+                            <input asp-for="PhoneNumber" class="form-control" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="Profession" class="control-label"></label>
+                            <input asp-for="Profession" class="form-control" />
+                            <span asp-validation-for="Profession" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="Address" class="control-label"></label>
+                            <textarea asp-for="Address" class="form-control"></textarea>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="CompanyName" class="control-label"></label>
+                            <input asp-for="CompanyName" class="form-control" />
+                            <span asp-validation-for="CompanyName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="CompanyEmail" class="control-label"></label>
+                            <input asp-for="CompanyEmail" class="form-control" />
+                            <span asp-validation-for="CompanyEmail" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="CompanyAddress" class="control-label"></label>
+                            <textarea asp-for="CompanyAddress" class="form-control"></textarea>
+                            <span asp-validation-for="CompanyAddress" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="Country" class="control-label"></label> <em class="required text-danger">* </em>
+                            <input type="text" class="form-control" asp-for="Country" value="United States" placeholder="Enter country" readonly>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="State" class="control-label"></label> <em class="required text-danger">* </em>
+                            <input asp-for="State" class="form-control" />
+                            <span asp-validation-for="State" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="City" class="control-label"></label> <em class="required text-danger">* </em>
+                            <input asp-for="City" class="form-control" />
+                            <span asp-validation-for="City" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="Industry" class="control-label"></label>
+                            <input asp-for="Industry" class="form-control" />
+                            <span asp-validation-for="Industry" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="IsTermsAccepted" class="control-label"></label>
+                            <select asp-for="IsTermsAccepted" class="form-control">
+                                <option value="true">True</option>
+                                <option value="false">False</option>
+                            </select>
+                            @*<input asp-for="IsTermsAccepted" type="checkbox" class="form-control form-check"/>*@
+                            <span asp-validation-for="IsTermsAccepted" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="Status" class="control-label"></label> <em class="required text-danger">* </em>
+                            <select asp-for="Status" class="form-control" asp-items="@ViewBag.StatusList">
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="Password" class="control-label"></label>
+                            @if (string.IsNullOrEmpty(Model.Id))
+                            {
+                                <em class="required text-danger">* </em>
+                            }
+                            @if (string.IsNullOrEmpty(Model.Id))
+                            {
+                                <input asp-for="Password" class="form-control" id="txtpassword" autocomplete="off" />
+                            }
+                            else
+                            {
+                                <input asp-for="Password" class="form-control" id="txtpassword" autocomplete="off" readonly />
+                            }
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="ConfirmPassword" class="control-label"></label>
+                            @if (string.IsNullOrEmpty(Model.Id))
+                            {
+                                <em class="required text-danger">* </em>
+                            }
+                            @if (string.IsNullOrEmpty(Model.Id))
+                            {
+                                <input asp-for="ConfirmPassword" class="form-control" id="txtconfirmpassword" autocomplete="off" />
+                            }
+                            else
+                            {
+                                <input asp-for="ConfirmPassword" class="form-control" id="txtconfirmpassword" autocomplete="off" readonly />
+                            }
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="ln_solid"></div>
+                <div class="tile-footer">
+                    <button class="btn btn-primary btnUserProfile" type="submit">Submit</button>&nbsp;
+                    <a class="btn btn-secondary btnUserCancel" asp-action="Index"><i class="fa fa-fw fa-lg fa-times-circle"></i>Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js" defer></script>
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+
+    <script>
+        $(document).ready(function () {
+            // set us phone number masking
+            $('#PhoneNumber').mask('(000) 000-0000');
+
+            if ($('#Id').val() != "") {
+                $("#txtpassword").rules('remove');
+                $("#txtconfirmpassword").rules('remove')
+            }
+
+            $("#State").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/admin/user/AutoLoadState",
+                        type: "POST",
+                        dataType: "json",
+                        data: { stateName: request.term },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item, value: item }
+                            }));
+                        }
+                    })
+                }
+            });
+
+            $("#City").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/admin/user/AutoLoadCity",
+                        type: "POST",
+                        dataType: "json",
+                        data: { cityName: request.term, stateName: $("#State").val() },
+                        success: function (data) {
+                            console.log(data);
+                            response($.map(data, function (item) {
+                                return { label: item, value: item }
+                            }));
+                        }
+                    })
+                }
+            });
+
+        });
+
+
+
+        var _validFileExtensions = [".jpg", ".png", ".jpeg"];
+        function Validate(oForm) {
+
+            // check if state and city is in complete lower and upper case
+            if ($("#State").val() != "") {
+
+                if ($("#State").val().toUpperCase() === $("#State").val() || $("#State").val().toLowerCase() === $("#State").val()) {
+                    swal("warning", "Invalid State Selection check again", "warning");
+                    return false;
+                }
+            }
+
+            if ($("#City").val() != "") {
+
+                if ($("#City").val().toUpperCase() === $("#City").val() || $("#City").val().toLowerCase() === $("#City").val()) {
+                    swal("warning", "Invalid City Selection check again", "warning");
+                    return false;
+                }
+            }
+
+
+            if ($('#UserForm').valid()) {
+                $(".btnUserProfile").attr("disabled", true);
+                $(".btnUserCancel").removeAttr('href');
+            }
+
+            var arrInputs = oForm.getElementsByTagName("input");
+            for (var i = 0; i < arrInputs.length; i++) {
+                var oInput = arrInputs[i];
+                if (oInput.type == "file") {
+                    var sFileName = oInput.value;
+                    if (sFileName.length > 0) {
+                        var blnValid = false;
+                        for (var j = 0; j < _validFileExtensions.length; j++) {
+                            var sCurExtension = _validFileExtensions[j];
+                            if (sFileName.substr(sFileName.length - sCurExtension.length, sCurExtension.length).toLowerCase() == sCurExtension.toLowerCase()) {
+                                blnValid = true;
+                                break;
+                            }
+                        }
+
+                        if (!blnValid) {
+                            var filename = sFileName.substring(12, sFileName.length);
+                            $(".profilimage-error").html(filename + " is invalid");
+                            $(".btnUserProfile").attr("disabled", false);
+                            $(".btnUserCancel").prop("href", "/admin/user");
+                            return false;
+                        }
+                    }
+                    if (sFileName != "") {
+                        var sFileSize = $('#Image')[0].files[0].size;
+                        if (sFileSize > 2097152) {
+                            $(".profilimage-error").html();
+                            $(".profilimage-error").html("Image size should not be greater than 2MB");
+                            $(".btnUserProfile").attr("disabled", false);
+                            $(".btnUserCancel").prop("href", "/admin/user");
+                            return false;
+                        }
+                    }
+                }
+            }
+
+            if ($("#PhoneNumber").val().trim().length == 0) {
+                swal("Warning!", "Please enter valid Phone number", "warning")
+                return false;
+            }
+
+            return true;
+        }
+        fnActiveMenuLink('#user-menu');
+
+        $(document).on('click', 'a.btnDelete', function () {
+            var id = $(this).attr('id');
+            swal({
+                title: "Are you sure?",
+                text: "Profile Image will be deleted permanently.You will not be able to recover it!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: "Yes, delete it!",
+                closeOnConfirm: true
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    RemoveProfilePhoto(id);
+                } else {
+                    swal("Cancelled", "Profile Image is safe :)", "error");
+                }
+            });
+        });
+
+
+        function RemoveProfilePhoto(id) {
+            $.ajax({
+                url: "/admin/user/Removephoto?userid=" + id,
+                type: "POST",
+                async: false,
+                dataType: 'json',
+                success: function (data) {
+                    if (data.status) {
+                        $("#userprofile").hide();
+                        $("#defaultprofile").show();
+                        $("#ProfileImagePath").val(null);
+                        location.reload();
+                    } else {
+                        swal("Exception!", data.Message, "error");
+                    }
+                },
+                error: function (_, __, error) {
+                    swal("Exception!", error.message, "error");
+                }
+            });
+        }
+    </script>
+}

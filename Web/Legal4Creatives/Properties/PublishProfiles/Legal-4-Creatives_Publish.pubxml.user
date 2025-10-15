@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\My Office PC Drive Files\Legal Service Platform Project\Website Publish Profiles</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="Areas/Admin/Controllers/AccountController.cs">
+      <publishTime>05/19/2021 13:58:21</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/AdminProfileController.cs">
+      <publishTime>04/16/2021 11:28:33</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/BaseController.cs">
+      <publishTime>03/17/2021 15:23:31</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/CmsController.cs">
+      <publishTime>05/18/2021 12:42:16</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/DashboardController.cs">
+      <publishTime>03/18/2021 14:59:40</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/EmailTemplateController.cs">
+      <publishTime>03/22/2021 16:55:40</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/FaqController.cs">
+      <publishTime>03/19/2021 14:28:02</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/IndustryController.cs">
+      <publishTime>05/27/2021 16:43:44</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/NewsLetterController.cs">
+      <publishTime>04/08/2021 11:14:52</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/ServiceController.cs">
+      <publishTime>05/18/2021 13:27:39</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/SubscriptionController.cs">
+      <publishTime>05/12/2021 11:49:56</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/UserController.cs">
+      <publishTime>05/20/2021 12:13:06</publishTime>
+    </File>
+    <File Include="Areas/Admin/Controllers/UserSubscriptionDetailController.cs">
+      <publishTime>04/08/2021 18:41:53</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/AdminIndustryViewModel.cs">
+      <publishTime>05/27/2021 16:37:03</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/AdminProfileViewModel.cs">
+      <publishTime>03/18/2021 16:15:57</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/AdminServiceViewModel.cs">
+      <publishTime>05/18/2021 13:15:16</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/ChangePasswordViewModel.cs">
+      <publishTime>03/18/2021 15:05:58</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/CmsViewModel.cs">
+      <publishTime>03/22/2021 13:13:28</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/DashboardViewModel.cs">
+      <publishTime>05/28/2021 16:41:55</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/EmailTemplateViewModel.cs">
+      <publishTime>03/22/2021 15:16:52</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/FaqViewModel.cs">
+      <publishTime>03/19/2021 10:45:54</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/ForgotPasswordViewModel.cs">
+      <publishTime>03/18/2021 13:08:36</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/LoginViewModel.cs">
+      <publishTime>03/17/2021 16:15:43</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/ResetPasswordViewModel.cs">
+      <publishTime>03/18/2021 14:22:58</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/SubscriptionServicesViewModel.cs">
+      <publishTime>05/12/2021 11:35:49</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/SubscriptionViewModel.cs">
+      <publishTime>04/08/2021 14:56:45</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/UserSubscriptionDetailViewModel.cs">
+      <publishTime>04/08/2021 18:38:39</publishTime>
+    </File>
+    <File Include="Areas/Admin/Models/UserViewModel.cs">
+      <publishTime>05/11/2021 11:10:29</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Account/ForgotPassword.cshtml">
+      <publishTime>05/19/2021 13:41:26</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Account/ForgotPasswordConfirmation.cshtml">
+      <publishTime>05/19/2021 13:52:59</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Account/Login.cshtml">
+      <publishTime>05/19/2021 13:30:32</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Account/ResetLinkExpired.cshtml">
+      <publishTime>05/19/2021 13:52:29</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Account/ResetPassword.cshtml">
+      <publishTime>05/19/2021 13:53:28</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Account/ResetPasswordConfirmation.cshtml">
+      <publishTime>05/19/2021 13:53:57</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/AdminProfile/AdminUserProfile.cshtml">
+      <publishTime>03/24/2021 16:25:11</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/AdminProfile/ChangePassword.cshtml">
+      <publishTime>03/24/2021 16:25:26</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Cms/Add.cshtml">
+      <publishTime>03/24/2021 16:37:14</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Cms/Index.cshtml">
+      <publishTime>03/22/2021 16:13:48</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Dashboard/Index.cshtml">
+      <publishTime>05/28/2021 16:52:48</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/EmailTemplate/Add.cshtml">
+      <publishTime>03/24/2021 16:41:55</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/EmailTemplate/Index.cshtml">
+      <publishTime>03/22/2021 16:10:38</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Faq/Add.cshtml">
+      <publishTime>03/24/2021 16:43:05</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Faq/Index.cshtml">
+      <publishTime>03/22/2021 12:56:40</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Industry/Add.cshtml">
+      <publishTime>05/27/2021 16:39:15</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Industry/Index.cshtml">
+      <publishTime>05/18/2021 10:50:14</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/NewsLetter/Index.cshtml">
+      <publishTime>03/22/2021 16:19:24</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Service/Add.cshtml">
+      <publishTime>05/18/2021 14:03:23</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Service/Index.cshtml">
+      <publishTime>05/18/2021 12:29:42</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Shared/_Layout.cshtml">
+      <publishTime>05/10/2021 14:20:56</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Shared/_LoginLayout.cshtml">
+      <publishTime>03/25/2021 11:06:39</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Shared/_LoginPartial.cshtml">
+      <publishTime>03/18/2021 16:53:26</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Shared/_SidebarMenu.cshtml">
+      <publishTime>05/18/2021 12:32:30</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Shared/_ValidationScriptsPartial.cshtml">
+      <publishTime>03/22/2021 12:38:42</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Subscription/Edit.cshtml">
+      <publishTime>05/12/2021 11:06:47</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Subscription/Index.cshtml">
+      <publishTime>04/08/2021 12:51:07</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/Subscription/ViewSubscriptionServices.cshtml">
+      <publishTime>05/12/2021 11:38:22</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/User/Add.cshtml">
+      <publishTime>05/20/2021 12:22:11</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/User/Index.cshtml">
+      <publishTime>03/24/2021 12:20:38</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/BusinessFormationDetail.cshtml">
+      <publishTime>07/05/2021 15:56:33</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/CopyRightRegistrationDetail.cshtml">
+      <publishTime>07/05/2021 18:20:56</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/CorporationFormationDetail.cshtml">
+      <publishTime>07/05/2021 16:28:00</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/Index.cshtml">
+      <publishTime>07/06/2021 16:34:48</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/TradeMarkDetails.cshtml">
+      <publishTime>07/05/2021 19:08:23</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/UserBusinessFormationList.cshtml">
+      <publishTime>07/05/2021 13:24:40</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/UserCopyRightList.cshtml">
+      <publishTime>07/05/2021 17:10:45</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/UserCorporationList.cshtml">
+      <publishTime>07/05/2021 16:20:21</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserFormDetail/UserTradeMarkList.cshtml">
+      <publishTime>07/05/2021 18:59:26</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserServiceDetail/Index.cshtml">
+      <publishTime>07/06/2021 16:37:23</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserSubscriptionDetail/Detail.cshtml">
+      <publishTime>04/08/2021 18:34:20</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/UserSubscriptionDetail/Index.cshtml">
+      <publishTime>04/08/2021 16:41:38</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/_ViewImports.cshtml">
+      <publishTime>03/17/2021 16:13:56</publishTime>
+    </File>
+    <File Include="Areas/Admin/Views/_ViewStart.cshtml">
+      <publishTime>03/17/2021 16:16:45</publishTime>
+    </File>
+    <File Include="wwwroot/css/animate.min.css">
+      <publishTime>06/01/2021 09:50:53</publishTime>
+    </File>
+    <File Include="wwwroot/css/responsive.css">
+      <publishTime>06/01/2021 09:50:52</publishTime>
+    </File>
+    <File Include="wwwroot/css/rs6.css">
+      <publishTime>05/11/2021 13:09:57</publishTime>
+    </File>
+    <File Include="wwwroot/css/slick.css">
+      <publishTime>06/01/2021 09:50:51</publishTime>
+    </File>
+    <File Include="wwwroot/css/style.css">
+      <publishTime>06/01/2021 09:50:52</publishTime>
+    </File>
+    <File Include="wwwroot/css/sweetalert.css">
+      <publishTime>03/03/2021 10:47:48</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

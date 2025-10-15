@@ -1,0 +1,34 @@
+﻿@model GetServiceDescriptionViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!--Banner starts here-->
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <div>
+                <h1 class="h2 wow bounceInLeft">@Model.ServiceName</h1>
+                @*<p class="wow bounceInLeft"></p>*@
+                <div class="read-more wow bounceInUp" data-wow-delay="400ms">
+                    <a href="#privacy" title="Read Description"><span>Read</span> <img src="~/images/read-arrow.png" alt="Read Service Description" title="Read Description"></a>
+                </div>
+            </div>
+            <div class="wow bounceInRight">
+                <img src="~/images/terms-condition.png" alt="Service Description" title="Service Description">
+            </div>
+        </div>
+    </div>
+</div>
+<!--Banner End here-->
+<!--CMS Section start  here-->
+
+@Html.Raw(Model.ServiceDescription)
+
+@section Scripts{
+    <script type="text/javascript">
+    $(document).ready(function () {
+        // add class current to the navigation
+        $("#servicesNav").addClass("current");
+    });
+    </script>
+}

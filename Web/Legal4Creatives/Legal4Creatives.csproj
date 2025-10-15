@@ -1,0 +1,56 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UserSecretsId>aspnet-Legal4Creatives-87A0B396-C6D5-420E-B4D7-3570C3F04733</UserSecretsId>
+    <CopyRefAssembliesToPublishDirectory>false</CopyRefAssembliesToPublishDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="3.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="3.1.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="3.1.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="3.1.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="3.1.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="MySql.Data.EntityFrameworkCore" Version="8.0.20" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.5" />
+    <PackageReference Include="MySql.Data.EntityFrameworkCore" Version="8.0.20" />
+    <PackageReference Include="Vereyon.Web.FlashMessageCore" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Helper\Evince.EmailSender\Evince.EmailSender.csproj" />
+    <ProjectReference Include="..\..\Helper\Evince.FileUploader\Evince.FileUploader.csproj" />
+    <ProjectReference Include="..\..\Helper\Evince.Utility\Evince.Utility.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Legal4Creatives.Model\Legal4Creatives.Model.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Legal4Creatives.Service\Legal4Creatives.Service.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\Admin\css\" />
+    <Folder Include="wwwroot\Admin\images\" />
+    <Folder Include="wwwroot\Assets\Admin\" />
+    <Folder Include="wwwroot\Assets\User\" />
+    <Folder Include="wwwroot\CopyRightRegistrations\WorkSubmitFiles\" />
+    <Folder Include="wwwroot\EmailTemplate\Images\" />
+    <Folder Include="wwwroot\Templates\DownloadTemplates\" />
+    <Folder Include="wwwroot\Templates\ReadThisDocuments\" />
+    <Folder Include="wwwroot\TradeMark\UserUpdatedLogoFiles\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\js\general.js" />
+    <None Include="wwwroot\js\jquery-min.js" />
+    <None Include="wwwroot\js\rbtools.min.js" />
+    <None Include="wwwroot\js\rs6.min.js" />
+    <None Include="wwwroot\js\slick.min.js" />
+    <None Include="wwwroot\js\wow.min.js" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,34 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+<div class="login-main forgot">
+    <div class="login-left wow bounceInLeft on-hover_img" style="background-image: url(/images/loginnew-color.jpg);">
+        <div class="login-logo">
+            <a asp-action="Index" asp-controller="Home">
+                <img src="/images/logo.png" alt="Legal 4 Creatives Logo" title="Legal 4 Creatives Logo">
+            </a>
+        </div>
+        <div class="login-left-content">
+            <h3><strong>Welcome Back</strong> Login To your account</h3>
+            <ul>
+                <li class="active"><a asp-action="Login" asp-controller="Account" title="login link">Login</a></li>
+                <li><a asp-action="SignUp" asp-controller="Registration" title="Sign up">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="login-right wow bounceInRight">
+        <div class="login-form">
+            <div class="icon">
+                <img src="~/images/email.png" alt="" title="">
+            </div>
+            <h3>Reset Link Expired</h3>
+            <p>Your reset password link is expired. Click below button to get your account password reset link again</p>
+            <form asp-controller="Account" asp-action="ForgotPassword" method="get">
+                <div class="form-action">
+                    <input type="submit" value="Reset">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

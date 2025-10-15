@@ -1,0 +1,298 @@
+﻿@model TradeMarkDetailViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <form>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Type Of TradeMark</label>
+                            <select asp-for="TypeOfTradeMark" asp-items="@ViewBag.TradeMarkTypeList" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Contact Information</h6>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Name of Contact Person</label>
+                            <input asp-for="ContactPersonName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Address</label>
+                            <input asp-for="Address" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Telephone</label>
+                            <input asp-for="TelePhone" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Email</label>
+                            <input asp-for="Email" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Owner of the TradeMark</h6>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">User Selected Owner of the TradeMark</label>
+                            <select asp-for="OwnerOfTheTradeMark" asp-items="@ViewBag.OwnerOfTradeMarkList" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Individual/Sole Proprietor</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Individual/Sole Proprietor?</label>
+                            <input asp-for="IndividualSoleProprietor" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Name</label>
+                            <input asp-for="IndividualName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Business Name</label>
+                            <input asp-for="IndividualBusinessName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Address</label>
+                            <input asp-for="IndividualAddress" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Partnership</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Name</label>
+                            <input asp-for="PartnershipName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">State Organized</label>
+                            <input asp-for="PartnerShipStateOrganized" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Address</label>
+                            <input asp-for="PartnershipAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">General Partner</label>
+                            <input asp-for="PartnershipGeneralPartner" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">State Organized</label>
+                            <input asp-for="GeneralPartnerStateOrganized" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Name of Person authorized to file the Application</label>
+                            <input asp-for="NameOfPersonAuthorizedToApplication" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Title</label>
+                            <input asp-for="PartnershipTitle" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Corporation or Limited Liability Company</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Company Name</label>
+                            <input asp-for="CllcCompanyName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">State Organized</label>
+                            <input asp-for="CllcStateOrganized" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Address</label>
+                            <input asp-for="CllcAddress" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Registered Agent</label>
+                            <input asp-for="CllcRegisteredAgent" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Name of Person authorized to file the Application</label>
+                            <input asp-for="CllcPersonName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Title</label>
+                            <input asp-for="CllcTitle" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>TradeMark Information</h6>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Please describe the mark in which you seek registration</label>
+                            <input asp-for="DescribeTheMark" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">First date that the mark was used in commerce</label>
+                            <input asp-for="TradeMarkFirstDateCommerce" class="form-control" readonly />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">First date that the mark was used anywhere</label>
+                            <input asp-for="TradeMarkFirstDateAnywhere" class="form-control" readonly />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">For a logo/design, do you wish to include color as part of the mark? </label>
+                            <select asp-for="IncludeColorAsMark" asp-items="@ViewBag.IncludeColorAsMarkList" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <label class="control-label">For Type of TradeMark as Design Mark, please provide a clean image file of the logo</label>
+                            @if (!string.IsNullOrEmpty(Model.DesignMarkLogoFilePath))
+                            {
+                                <h5><a href="@ViewBag.DesignMarkFile" download><b>Click to Download File</b></a></h5>
+                            }
+                            else
+                            {
+                                <h6>No File to Download</h6>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Use of Mark</h6>
+                <label>Please mail or e-mail to us at least one specimen showing actual use of the mark. For services, a specimen may be a business card, label, advertisements, web page, video of the mark in use, brochures, etc. For goods (products), a specimen may be a product with a label affixed, product packaging, or brochures showing the same. For a trade dress, please</label>
+                <label>Trademark information – if the mark is not in use currently</label>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Estimated date that you plan to use the mark in commerce</label>
+                            <input asp-for="TradeMarkEstimatedDate" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Note: A registration for a mark not in use will require amending the application when the mark is in use before the registration process is considered complete and will delay registration, but you will not incur additional labor costs for this service. There will be an additional $100 filing fee for the Statement of Use application.</label>
+                <label>Prior Applications or Registrations</label>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Do you have any federal applications or registrations that you already own?</label>
+                            <select asp-for="IsAnyFedralApplications" asp-items="@ViewBag.FedralApplicationList" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Provide Federal Application or registration information</label>
+                            <input asp-for="FedralApplicationInformation" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <h6>Authorization</h6>
+                <label>Please remember that Legal 4 Creatives cannot predict or guarantee the eventual outcome of the application. Our service covers filing of the application to registration, but does not include legal or administrative representation in the event your trademark application is challenged, refused, or opposed. If your application is challenged, refused, or opposed, additional legal fees may be incurred and a separate engagement letter will need to be executed. </label>
+                <label>The undersigned declares that he or she believes the applicant to be the owner of the trademark sought to be registered, and that to the best of his or her knowledge and belief, no other person, firm, corporation, or association has the right to use the mark in commerce either in the identical form thereof or in such near resemblance as to be likely, when used in or on or in connection with the goods/services of such other person, to cause confusion, or to cause</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Print Name</label> <em class="required text-danger">* </em>
+                            <input asp-for="PrintName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Signature</label> <em class="required text-danger">* </em>
+                            <input asp-for="Signature" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Date</label> <em class="required text-danger">* </em>
+                            <input asp-for="TradeMarkDate" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <label>Application Form Submit Detail</label>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Status</label> <em class="required text-danger">* </em>
+                            <input type="text" value="Submitted" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Submitted On</label> <em class="required text-danger">* </em>
+                            <input asp-for="CreatedOnDateString" class="form-control" readonly />
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

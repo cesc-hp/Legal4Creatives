@@ -1,0 +1,75 @@
+﻿
+
+    <h5>Order Summary</h5>
+    <p class="title">PromoCode</p>
+    <form>
+        <div class="form-group">
+            <input type="promocode" class="form-control" id="inputpromocode" aria-describedby="emailHelp" placeholder="Enter PromoCode">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    <br>
+    <hr class="style1">
+    <br>
+    @if (!string.IsNullOrEmpty(Model.SelectedSubscription))
+    {
+        <p class="title">Subscription Purchased</p>
+        <div class="purchase-detail">
+            <div class="purchase-info">
+                <div>
+                    <img src="~/images/purchaseimg.png" alt="subscription icon" title="Subscription Icon">
+                </div>
+                <span>@Model.SelectedSubscription</span>
+            </div>
+            <div class="price">
+                $@Model.SelectedSubscriptionPrice
+            </div>
+        </div>
+    }
+    @if (Model.SelectedServiceRecords.Count > 0)
+    {
+        <p class="title">À La Carte Services</p>
+    }
+    <ul>
+        @foreach (var data in Model.SelectedServiceRecords)
+        {
+            <li>
+                <div><img src="~/images/docs.png" alt="" title="">@data.ServiceName</div><span class="price">$@data.Price</span>
+            </li>
+        }
+    </ul>
+    <div class="total">
+        <p>Subtotal</p>
+        @if (!string.IsNullOrEmpty(Model.SelectedSubscription))
+        {
+            var tPrice = Model.TotalPrice + Model.SelectedSubscriptionPrice;
+            <span class="price">$@tPrice</span>
+        }
+        else
+        {
+            <span class="price">$@Model.TotalPrice</span>
+        }
+    </div>
+
+ @*<script  type="text/javascript">
+    $(document).ready(function() {
+    $("#button_1").click(function(e) {
+    e.preventDefault();
+    $.ajax({
+    type: "POST",
+    url: "/pages/test/",
+    data: {
+    id: $("#button_1").val(),
+    access_token: $("#access_token").val()
+    },
+    success: function(result) {
+    alert('ok');
+    },
+    error: function(result) {
+    alert('error');
+    }
+    });
+    });
+
+</script>*@

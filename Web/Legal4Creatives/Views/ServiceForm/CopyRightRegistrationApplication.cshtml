@@ -1,0 +1,560 @@
+﻿@model CopyRightRegistrationViewModel
+@using Evince.Utility
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <h1 class="h2 wow bounceInLeft">CopyRight Registration Application</h1>
+            <div class="wow bounceInRight">
+                <img src="~/images/docs.png" alt="profile image icon" title="profile image icon">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row--pad">
+    <div class="container">
+        <form asp-action="CopyRightRegistrationApplication" asp-controller="ServiceForm" method="post" id="copyRightRegFrm" enctype="multipart/form-data" onsubmit="return Validate(this);">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <input type="hidden" asp-for="UserId" value="@ViewBag.UserId" />
+            <input type="hidden" asp-for="UserServicePurchasedId" value="@ViewBag.UserServicePurchaseId" />
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row wow bounceInRight">
+                        <label>We want to make sure that your work is eligible for copyright protection. In general, a copyright can protect original creative works, such as books, songs, photographs, and computer programs.</label>
+                        <label>If your work falls into one of the following categories, it does not qualify for copyright protection:</label>
+                        <ul style="list-style-type:disc;">
+                            <li>Titles, names, short phrases and slogans</li>
+                            <li>Ideas and concepts that are not expressed in a tangible work</li>
+                            <li>Blank forms</li>
+                            <li>Works that have not been written down or recorded</li>
+                            <li>Works to which you have not contributed anything original or creative</li>
+                            <li>Useful articles</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Title of work to be registered<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="TitleOfWork" placeholder="eg - music video">
+                            <span asp-validation-for="TitleOfWork" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Any previous or alternative titles<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="PreviousOrAlternateTitle" placeholder="eg - divine music">
+                            <span asp-validation-for="PreviousOrAlternateTitle" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Nature of work<em class="required text-danger">* </em></label>
+                            <select asp-for="NatureOfWork" asp-items="@ViewBag.NatureOfWorkList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="NatureOfWork" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Was the author's contribution a "work made for hire"?<em class="required text-danger">* </em></label>
+                            <select asp-for="IsAuthorWorkMadeForHire" asp-items="@ViewBag.WorkMadeForHireList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="IsAuthorWorkMadeForHire" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="copyRightAuthorDOBDatePicker">
+                            <label>Copyright author date of birth (MM/DD/YYYY)<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="CopyRightAuthorDob" id="copyRightAuthorDOBValue" placeholder="eg - 02/25/2020" readonly>
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="CopyRightAuthorDob" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="copyRightAuthorDODDatePicker">
+                            <label>Copyright author date of death (Year Only)<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="CopyRightAuthorDod" id="copyRightAuthorDODValue" readonly placeholder="eg - 2020">
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="CopyRightAuthorDod" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="CreationOfWorkDatePicker">
+                            <label>Year in which the creation of this work was completed<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="CreationWorkYear" id="creationOfWorkDatePickerValue" placeholder="eg - 2019" readonly>
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="CreationWorkYear" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Author's citizenship or place of domicile<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="CitizenshipOrDomicile" placeholder="eg - california">
+                            <span asp-validation-for="CitizenshipOrDomicile" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Nature of authorship<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="NatureOfAuthorship" placeholder="eg - words, co-author of music, dramatization, etc.">
+                            <span asp-validation-for="NatureOfAuthorship" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight input-group date" id="publicationDatePicker">
+                            <label>Date and nation of first publication of this particular work (MM/DD/YYYY)<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="DateOfPublication" id="publicationDatePickerValue" placeholder="eg - 02/25/2020" readonly>
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="DateOfPublication" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Is this a changed version, compilation, or derivative work?<em class="required text-danger">* </em></label>
+                            <select asp-for="WorkVersion" asp-items="@ViewBag.WorkVersionList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="WorkVersion" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-row wow bounceInRight">
+                            <label>Has registration of this work, or for an earlier version of this work, already been made in the Copyright Office?<em class="required text-danger">* </em></label>
+                            <select asp-for="RegistrationOfWork" asp-items="@ViewBag.RegistrationWorkList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="RegistrationOfWork" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <label>Name of the copyright claimant (who is claiming the copyright rights to the work)</label>
+                </div>
+                <div class="form-row-threecol">
+                    <div class="form-row wow bounceInRight">
+                        <label>Address<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="CcAddress" placeholder="eg - max street">
+                        <span asp-validation-for="CcAddress" class="text-danger"></span>
+                    </div>
+                    <div class="form-row wow bounceInRight">
+                        <label>Phone<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="CcPhone" placeholder="eg - 8585-858-858">
+                        <span asp-validation-for="CcPhone" class="text-danger"></span>
+                    </div>
+                    <div class="form-row wow bounceInRight">
+                        <label>Email<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="CcEmail" placeholder="eg - david@yahoo.com">
+                        <span asp-validation-for="CcEmail" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row-threecol">
+                    <div class="form-row wow bounceInRight">
+                        <label>Additional notes/comments</label>
+                        <textarea asp-for="AdditionalNotes" rows="5" cols="50"></textarea>
+                        <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <label>
+                        We will need to file one copy of your work with the Copyright Office. Please note that you will need to submit samples of each category of work claimed - the copyright office will only register what it receives.
+                        Submit work (PDF, JPG, WAV, DOC, DOCX etc.)
+                    </label>
+                    <div class="form-row">
+                        <div class="form-row wow bounceInRight">
+                            <input type="hidden" id="hfSubmitOfWorkFile" asp-for="PreviewFilePath" />
+                            <input type="file" asp-for="SubmitOfWorkFile" accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.wav" />
+                            <label for="SubmitOfWorkFile">Upload File</label>
+                            <span asp-validation-for="SubmitOfWorkFile" class="file-error text-danger"></span>
+                        </div>
+                    </div>
+                    <label>*A “work made for hire” is defined as:</label>
+                    <ul>
+                        <li>(1) a work prepared by an employee within the scope of his/her employment</li>
+                        <li>(2) a work specifically ordered or commissioned for use as a contribution to a collective work part of a motion picture, etc. if the parties expressly agree in a written instrument signed by them that the work shall be considered a work made for hire.</li>
+                    </ul>
+                    <label>Please note that the attorney-client relationship has not been established simply by filling out a form.</label>
+                    <label>
+                        The undersigned declares that he or she believes the above mentioned information to be accurate and truthful.
+                    </label>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Print Name<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="PrintName" placeholder="eg - David Mark">
+                            <span asp-validation-for="PrintName" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Signature<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="Signature" placeholder="eg - David Mark">
+                            <span asp-validation-for="Signature" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="signedDatePicker">
+                            <label>Date<em class="required text-danger">* </em></label>
+                            <input type="text" asp-for="Date" id="signedDatePickerValue" placeholder="eg - 02/25/2021" readonly>
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="Date" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--action tab--row  wow bounceInUp widthauto">
+                <input type="submit" class="btn black btnCopyRightForm" value="Submit" />
+                <a class="btn black btnPreview" href="javascript:void(0);">Preview</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+<script type="text/javascript">
+    function preventBack() { window.history.forward(); }
+    setTimeout("preventBack()", 0);
+    window.onunload = function () { null };
+    $(document).ready(function () {
+
+        // set us phone number masking
+        $('#CcPhone').mask('(000) 000-0000');
+
+        $('#publicationDatePicker').datepicker({
+            format: "mm/dd/yyyy",
+            ignoreReadonly: true,
+            useCurrent: false,
+            allowInputToggle: true,
+            autoclose: true,
+            endDate: new Date()
+        });
+
+        $('#signedDatePicker').datepicker({
+            format: "mm/dd/yyyy",
+            ignoreReadonly: true,
+            useCurrent: false,
+            allowInputToggle: true,
+            autoclose: true
+        }).datepicker("setDate", new Date());  // set current default date on declaration date
+
+
+
+        $('#copyRightAuthorDOBDatePicker').datepicker({
+            format: "mm/dd/yyyy",
+            ignoreReadonly: true,
+            useCurrent: false,
+            allowInputToggle: true,
+            autoclose: true,
+            endDate: new Date()
+        });
+
+        $('#copyRightAuthorDODDatePicker').datepicker({
+            minViewMode: 2,
+            format: 'yyyy',
+            autoclose: true,
+            endDate: new Date()
+        });
+
+        $('#CreationOfWorkDatePicker').datepicker({
+            minViewMode: 2,
+            format: 'yyyy',
+            autoclose: true,
+            endDate: new Date()
+        });
+
+    });
+
+
+    $("#signedDatePicker").on("changeDate", function (e) {
+        $('#signedDatePickerValue').val();
+    });
+
+
+    $("#publicationDatePicker").on("changeDate", function (e) {
+        $('#publicationDatePickerValue').val();
+    });
+
+
+    $("#copyRightAuthorDOBDatePicker").on("changeDate", function (e) {
+        $('#copyRightAuthorDOBValue').val();
+    });
+
+    $("#copyRightAuthorDODDatePicker").on("changeDate", function (e) {
+        $('#copyRightAuthorDODValue').val();
+    });
+
+    $("#CreationOfWorkDatePicker").on("changeDate", function (e) {
+        $('#creationOfWorkDatePickerValue').val();
+    });
+
+
+    var _validFileExtensions = [".jpg", ".png", ".jpeg", ".pdf", ".docx", ".doc", ".wav"];
+    function Validate(oForm) {
+
+        if ($('#copyRightRegFrm').valid()) {
+            $(".btnCopyRightForm").attr("disabled", true);
+        }
+        var arrInputs = document.getElementsByTagName("input");
+        for (var i = 0; i < arrInputs.length; i++) {
+            var oInput = arrInputs[i];
+            if (oInput.type == "file") {
+                var sFileName = oInput.value;
+                if (sFileName.length > 0) {
+                    var blnValid = false;
+                    for (var j = 0; j < _validFileExtensions.length; j++) {
+                        var sCurExtension = _validFileExtensions[j];
+                        if (sFileName.substr(sFileName.length - sCurExtension.length, sCurExtension.length).toLowerCase() == sCurExtension.toLowerCase()) {
+                            blnValid = true;
+                            break;
+                        }
+                    }
+
+                    if (!blnValid) {
+                        var filename = sFileName.substring(12, sFileName.length);
+                        swal({
+                            title: "Invalid",
+                            text: "File Name " + filename + " is invalid",
+                            type: "warning",
+                            confirmButtonColor: "black",
+                            confirmButtonText: "Ok",
+                        });
+                        return false;;
+                    }
+                }
+                if (sFileName != "") {
+                    var sFileSize = $('#SubmitOfWorkFile')[0].files[0].size;
+                    if (sFileSize > 2097152) {
+                        swal({
+                            title: "Invalid",
+                            text: "File size should not be greater than 2MB",
+                            type: "warning",
+                            confirmButtonColor: "black",
+                            confirmButtonText: "Ok",
+                        });
+                        return false;
+                    }
+                }
+            }
+        }
+
+
+        if ($("#CcPhone").val().trim().length == 0) {
+            swal({
+                title: "Invalid",
+                text: "Please enter valid Phone Number",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+        if ($('#copyRightAuthorDOBValue').val() == '') {
+            swal({
+                title: "Invalid",
+                text: "Please select CopyRight Author Date of Birth",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+        if ($('#copyRightAuthorDODValue').val() == '') {
+            swal({
+                title: "Invalid",
+                text: "Please select CopyRight Author Date of Death",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+        if ($('#creationOfWorkDatePickerValue').val() == '') {
+            swal({
+                title: "Invalid",
+                text: "Please select Year of Creation of the work Completed",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+        if ($('#publicationDatePickerValue').val() == '') {
+            swal({
+                title: "Invalid",
+                text: "Please select Date for First Publication of work",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+        if ($('#signedDatePickerValue').val() == '') {
+            swal({
+                title: "Invalid",
+                text: "Please select declaration date",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+        $("#NatureOfWork").on("change", function () {
+            //Getting Value
+            if ($("#NatureOfWork").val() == "") {
+                swal({
+                    title: "Invalid",
+                    text: "Please select Nature of Work",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+        });
+
+        if ($("#NatureOfWork").val() == "") {
+            swal({
+                title: "Invalid",
+                text: "Please select Nature of work",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+        $("#IsAuthorWorkMadeForHire").on("change", function () {
+            //Getting Value
+            if ($("#IsAuthorWorkMadeForHire").val() == "") {
+                swal({
+                    title: "Invalid",
+                    text: "Please select Author's contribution a work made for hire",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+        });
+
+        if ($("#IsAuthorWorkMadeForHire").val() == "") {
+            swal({
+                title: "Invalid",
+                text: "Please select Author's contribution a work made for hire",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+
+        $("#RegistrationOfWork").on("change", function () {
+            //Getting Value
+            if ($("#RegistrationOfWork").val() == "") {
+                swal({
+                    title: "Invalid",
+                    text: "Please select registration of work or earlier version, already made in CopyRight Office",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+        });
+
+        if ($("#RegistrationOfWork").val() == "") {
+            swal({
+                title: "Invalid",
+                text: "Please select registration of work or earlier version, already made in CopyRight Office",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+
+        $("#WorkVersion").on("change", function () {
+            //Getting Value
+            if ($("#WorkVersion").val() == "") {
+                swal({
+                    title: "Invalid",
+                    text: "Please select is this a changed version, compilation, or derivative work",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+                return false;
+            }
+        });
+
+        if ($("#WorkVersion").val() == "") {
+            swal({
+                title: "Invalid",
+                text: "Please select is this a changed version, compilation, or derivative work",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+
+        if ($("#SubmitOfWorkFile")[0].files.length == 0) {
+            swal({
+                title: "Invalid",
+                text: "Please upload Copy of work with CopyRight Office",
+                type: "warning",
+                confirmButtonColor: "black",
+                confirmButtonText: "Ok",
+            });
+            return false;
+        }
+
+        // if all goes right then return true
+        return true;
+    }
+    $(".btnPreview").click(function () {
+        var isValidatedFrom = Validate($('#copyRightRegFrm'));
+        var isFormVaild = $('#copyRightRegFrm').valid();
+        if (isFormVaild && isValidatedFrom) {
+            // $(".btnPreview").attr("disabled", true);
+            var fileSubmitted = $('#SubmitOfWorkFile')[0].files[0];
+            var fileSubmitted_url = URL.createObjectURL(fileSubmitted);
+            $('#hfSubmitOfWorkFile').val(fileSubmitted_url);
+            $("#copyRightRegFrm").prop("action", "CopyRightRegistrationApplicationPreview");
+            $("#copyRightRegFrm").prop("target", "_blank");
+            $("#copyRightRegFrm").submit();
+            $("#copyRightRegFrm").prop("action", "CopyRightRegistrationApplication");
+            $(".btnCopyRightForm").removeAttr("disabled");
+            $("#copyRightRegFrm").removeAttr("target");
+        }
+    });
+</script>
+}

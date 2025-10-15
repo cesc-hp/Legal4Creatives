@@ -1,0 +1,54 @@
+﻿@model ServicePaymentSummaryViewModel
+<h5>Order Summary</h5>
+<div class="form-row">
+    <div class="coupon-wrapper">
+        <form method="get">
+            <div class="form-group">
+                <input type="text" autocomplete="off" name="coupon" id="coupon" placeholder="Coupon code" value="@Model.PromoCode">
+                <input type="button" id="btnPromoCode" name="submit" value="Apply Coupon">
+            </div>
+            @if (Model.IsPromoCodeApplied)
+            {
+                <span asp-validation-for="PromoCode"  style="color:green"></span>
+            }
+            else
+            {
+                <span asp-validation-for="PromoCode" style="color:red"></span>
+            }
+        </form>
+    </div>
+    @if (!string.IsNullOrEmpty(Model.PromoCodeErrorString))
+    {
+        <span class="text-danger">@Model.PromoCodeErrorString</span>
+    }
+</div>
+<p class="title">À La Carte Services</p>
+<ul>
+    @foreach (var data in Model.SelectedServiceRecords)
+    {
+        <li>
+            <div><img src="~/images/docs.png" alt="carte service image icon" title="carte service image icon">@data.ServiceName</div><span class="price">$@data.Price</span>
+        </li>
+    }
+</ul>
+<div class="total">
+    @if (Model.IsPromoCodeApplied)
+    {
+        <p>Discount Price</p>
+        <span class="price">$@Model.DiscountPrice</span>
+    }
+    <p>Subtotal</p>
+    <span class="price">$@Model.TotalPrice</span>
+</div>
+<script>
+    var discountDetails = {};
+    discountDetails.TotalPrice = '@Model.TotalPrice';
+    discountDetails.DiscountPrice = '@Model.DiscountPrice';
+    @if (Model.IsPromoCodeApplied)
+    {
+        <text>
+    discountDetails.PromoCode = '@Model.PromoCode';
+    discountDetails.IsPromoCodeApplied = true;
+        </text>
+    }
+</script>

@@ -1,0 +1,43 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Evince.Utility;
+@model LoginViewModel
+@inject SignInManager<Legal4Creatives.Model.Identity.ApplicationUser> SignInManager
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LoginLayout.cshtml";
+}
+<div class="login-box">
+    <form asp-controller="Account" class="login-form" asp-action="Login" asp-area="@AreaConstants.AdminArea" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post">
+        <h3 class="login-head"><i class="fa fa-lg fa-fw fa-user"></i>SIGN IN</h3>
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            <label class="control-label">USERNAME</label><em class="required text-danger">* </em>
+            <input asp-for="Email" class="form-control" placeholder="Email" autofocus>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label class="control-label">PASSWORD</label><em class="required text-danger">* </em>
+            <input asp-for="Password" class="form-control password" placeholder="Password">
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <div class="utility">
+                <div class="animated-checkbox"> 
+                    <label>
+                        <input asp-for="RememberMe"><span class="label-text">Stay Signed in</span>
+                    </label>
+                </div>
+                <p class="semibold-text mb-2"><a asp-area="@AreaConstants.AdminArea" asp-controller="Account" asp-action="ForgotPassword">Forgot Password ?</a></p>
+            </div>
+        </div>
+        <div class="form-group btn-container">
+            <button class="btn btn-primary btn-block" id="btnLogin" type="submit"><i class="fa fa-sign-in fa-lg fa-fw"></i>SIGN IN</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+    $(".password").attr('type', 'password');
+    </script>
+}

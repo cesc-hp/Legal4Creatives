@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "mssql1": {
+      "restored": true,
+      "restoreTime": "2021-03-08T07:08:37.510977Z"
+    }
+  },
+  "parameters": {}
+}

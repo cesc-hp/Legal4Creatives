@@ -1,0 +1,124 @@
+﻿@model EmailTemplateViewModel
+@{
+    ViewData["Title"] = @ViewBag.Title;
+}
+<div class="app-title">
+    <div>
+        <h1> @ViewBag.Title</h1>
+    </div>
+    <ul class="app-breadcrumb breadcrumb">
+        <li class="breadcrumb-item"><a href="~/admin/dashboard" class="black"><i class="fa fa-home"></i></a></li>
+        <li class="breadcrumb-item"><a asp-controller="EmailTemplate" asp-action="Index">Email Template</a></li>
+        <li class="breadcrumb-item">@ViewBag.Title</li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="tile">
+            <div id="successAlert">@Vereyon.Web.FlashMessageHtmlHelper.RenderFlashMessages(Html)</div>
+            <form asp-controller="EmailTemplate" asp-action="Add" method="post" id="emailTemplateForm">
+                <div class="clearfix"></div>
+                <input asp-for="Id" type="hidden" class="form-control" />
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @if (string.IsNullOrWhiteSpace(Model.Id))
+                            {
+                                <label asp-for="Key" class="control-label"></label><em class="required text-danger">* </em>
+                                <input asp-for="Key" class="form-control" />
+                                <span asp-validation-for="Key" class="text-danger"></span>
+                            }
+                            else
+                            {
+                                <label asp-for="Key" class="control-label"></label><em class="required text-danger">* </em>
+                                <input asp-for="Key" class="form-control" readonly="readonly" />
+                                <span asp-validation-for="Key" class="text-danger"></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Title" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Subject" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="Subject" class="form-control" />
+                            <span asp-validation-for="Subject" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="FromEmail" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="FromEmail" class="form-control" />
+                            <span asp-validation-for="FromEmail" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="FromName" class="control-label"></label><em class="required text-danger">* </em>
+                            <input asp-for="FromName" class="form-control" />
+                            <span asp-validation-for="FromName" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @if (!string.IsNullOrEmpty(Model.Id))
+                            {
+                                <label asp-for="Status" class="control-label"></label>
+                                <select disabled asp-for="Status" asp-items="@ViewBag.StatusList" class="form-control"></select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            }
+                            else
+                            {
+                                <label asp-for="Status" class="control-label"></label>
+                                <select asp-for="Status" asp-items="@ViewBag.StatusList" class="form-control"></select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label asp-for="Body" class="control-label"></label><em class="required">* </em>
+                            <textarea asp-for="Body" class="form-control ckeditor trim-input"></textarea>
+                            <span asp-validation-for="Body" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ln_solid"></div>
+                <div class="tile-footer">
+                    <button class="btn btn-primary btnEmailSubmit" type="button">Submit</button>
+                    <a class="btn btn-secondary btnEmailCancel" asp-action="Index"><i class="fa fa-fw fa-lg fa-times-circle"></i>Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/Admin/js/plugins/ckeditor/ckeditor.js"></script>
+    <script>
+        $(document).on("click", ".btnEmailSubmit", function () {
+            if ($("#emailTemplateForm").valid()) {
+                $(".btnEmailSubmit").attr("disabled", true);
+                $(".btnEmailCancel").removeAttr('href');
+                $("#emailTemplateForm").submit();
+            }
+        });
+        fnActiveMenuLink('#email-menu');</script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

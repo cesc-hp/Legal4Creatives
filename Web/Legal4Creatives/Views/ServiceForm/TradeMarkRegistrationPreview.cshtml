@@ -1,0 +1,324 @@
+﻿@model TradeMarkViewModel
+@using Evince.Utility
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <h1 class="h2 wow bounceInLeft">Trademark Preview</h1>
+            <div class="wow bounceInRight">
+                <img src="~/images/docs.png" alt="profile image icon" title="profile image icon">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row--pad">
+    <div class="container">
+        <form>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Type</h6>
+                    </div>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Select TradeMark Type<em class="required text-danger">* </em></label>
+                            <select disabled="disabled" asp-for="TypeOfTradeMark" asp-items="@ViewBag.TradeMarkTypeList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="TypeOfTradeMark" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Contact Information</h6>
+                    </div>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Name of the Contact Person<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="ContactPersonName" placeholder="eg - max">
+                            <span asp-validation-for="ContactPersonName" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Address<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="Address" placeholder="eg - street 12">
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Telephone<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="TelePhone" placeholder="eg - 9877-858-858">
+                            <span asp-validation-for="TelePhone" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Email<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="Email" placeholder="eg - david@gmail.com">
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Owner of the Trademark</h6>
+                    </div>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Select Owner of the TradeMark<em class="required text-danger">* </em></label>
+                            <select disabled="disabled" asp-for="OwnerOfTheTradeMark" asp-items="@ViewBag.OwnerOfTradeMarkList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="OwnerOfTheTradeMark" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (Model.OwnerOfTheTradeMark == (int)OwnerOfTradeMark.IndividualSoleProprietor)
+            {
+                <div class="tab--row indiSolePropSection">
+                    <div class="form-style">
+                        <label>Individual/Sole Proprietor</label>
+                        <div class="form-row-threecol">
+                            <div class="form-row wow bounceInRight">
+                                <label>Individual/Sole Proprietor<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualSoleProprietor" placeholder="eg - max">
+                                <span asp-validation-for="IndividualSoleProprietor" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Name<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualName" placeholder="eg - max">
+                                <span asp-validation-for="IndividualName" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Business Name<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualBusinessName" placeholder="eg - David">
+                                <span asp-validation-for="IndividualBusinessName" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Address<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="IndividualAddress" placeholder="eg - street 23">
+                                <span asp-validation-for="IndividualAddress" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (Model.OwnerOfTheTradeMark == (int)OwnerOfTradeMark.Partnership)
+            {
+                <div class="tab--row partnershipSection">
+                    <div class="form-style">
+                        <label>Partnership</label>
+                        <div class="form-row-threecol">
+                            <div class="form-row wow bounceInRight">
+                                <label>Partnership Name<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="PartnershipName" placeholder="eg - max">
+                                <span asp-validation-for="PartnershipName" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>State Organized<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="PartnerShipStateOrganized" placeholder="eg - max">
+                                <span asp-validation-for="PartnerShipStateOrganized" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Address<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="PartnershipAddress" placeholder="eg - street 12">
+                                <span asp-validation-for="PartnershipAddress" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="form-row-threecol">
+                            <div class="form-row wow bounceInRight">
+                                <label>General Partner<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="PartnershipGeneralPartner" placeholder="eg - max">
+                                <span asp-validation-for="PartnershipGeneralPartner" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>State Organized<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="GeneralPartnerStateOrganized" placeholder="eg - max">
+                                <span asp-validation-for="GeneralPartnerStateOrganized" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Name of Person authorized to file the Application<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="NameOfPersonAuthorizedToApplication" placeholder="eg - max">
+                                <span asp-validation-for="NameOfPersonAuthorizedToApplication" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Title<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="PartnershipTitle" placeholder="eg - max">
+                                <span asp-validation-for="PartnershipTitle" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (Model.OwnerOfTheTradeMark == (int)OwnerOfTradeMark.CorporationOrLLC)
+            {
+                <div class="tab--row CLLCSection">
+                    <div class="form-style">
+                        <label>Corporation or Limited Liability Company</label>
+                        <div class="form-row-threecol">
+                            <div class="form-row wow bounceInRight">
+                                <label>Company Name<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="CllcCompanyName" placeholder="eg - max">
+                                <span asp-validation-for="CllcCompanyName" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>State Organized<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="CllcStateOrganized" placeholder="eg - state">
+                                <span asp-validation-for="CllcStateOrganized" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Address<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="CllcAddress" placeholder="eg - street 12">
+                                <span asp-validation-for="CllcAddress" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="form-row-threecol">
+                            <div class="form-row wow bounceInRight">
+                                <label>Registered Agent<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="CllcRegisteredAgent" placeholder="eg - max">
+                                <span asp-validation-for="CllcRegisteredAgent" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Name of Person authorized to file the Application<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="CllcPersonName" placeholder="eg - max">
+                                <span asp-validation-for="CllcPersonName" class="text-danger"></span>
+                            </div>
+                            <div class="form-row wow bounceInRight">
+                                <label>Title<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="CllcTitle" placeholder="eg - max">
+                                <span asp-validation-for="CllcTitle" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+      
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Trademark information</h6>
+                    </div>
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Please describe the mark in which you seek registration<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="DescribeTheMark" placeholder="eg - Describe mark">
+                            <span asp-validation-for="DescribeTheMark" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>For a logo/design, do you wish to include color as part of the mark?<em class="required text-danger">* </em></label>
+                            <select disabled="disabled" asp-for="IncludeColorAsMark" asp-items="@ViewBag.IncludeColorAsMarkList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="IncludeColorAsMark" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="firstDateCommerceDatePicker">
+                            <label>First date that the mark was used in commerce<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="FirstDateCommerce" id="firstDateCommerceDateValue" placeholder="eg - 03/25/2020">
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="FirstDateCommerce" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="firstDateAnywhereDatePicker">
+                            <label>First date that the mark was used anywhere<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="FirstDateAnywhere" id="firstDateAnywhereDateValue" placeholder="eg - 03/25/2021">
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="FirstDateCommerce" class="text-danger"></span>
+                        </div>
+                    </div>
+                    @if (Model.TypeOfTradeMark == (int)TradeMarkTypeEnum.DesignMark)
+                    {
+                        <label id="lblLogoFileUploadSection">For Type of TradeMark as Design Mark, Uploaded Logo<em class="required text-danger">* </em></label>
+                        <div class="form-row">
+                            <div class="form-row wow bounceInRight LogoFileUploadSection">
+                                <div class="form-row tab--action">
+                                    <div style="clear:both">
+                                        <a id="viewer" href="@Model.LogoFilePreviewFilePath" class="btn black btnPreview" download="download">Download</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Use of Mark</h6>
+                    </div>
+                    <label>Please mail or e-mail to us at least one specimen showing actual use of the mark. For services, a specimen may be a business card, label, advertisements, web page, video of the mark in use, brochures, etc. For goods (products), a specimen may be a product with a label affixed, product packaging, or brochures showing the same. For a trade dress, please</label>
+                    <label>Trademark information – if the mark is not in use currently</label>
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight input-group date" id="estimateDatePicker">
+                            <label>Estimated date that you plan to use the mark in commerce<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="EstimatedDate" id="estimateDateValue" placeholder="eg - 03/25/2021">
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="EstimatedDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <label>Note: A registration for a mark not in use will require amending the application when the mark is in use before the registration process is considered complete and will delay registration, but you will not incur additional labor costs for this service. There will be an additional $100 filing fee for the Statement of Use application.</label>
+                    <label>Prior Applications or Registrations</label>
+                    <div class="form-row-twocol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Do you have any federal applications or registrations that you already own?<em class="required text-danger">* </em></label>
+                            <select disabled="disabled" asp-for="IsAnyFedralApplications" asp-items="@ViewBag.FedralApplicationList">
+                                <option value="">---Select---</option>
+                            </select>
+                            <span asp-validation-for="IsAnyFedralApplications" class="text-danger"></span>
+                        </div>
+                        @if (Model.IsAnyFedralApplications == (int)IsFedralApplication.Yes) 
+                        { 
+                            <div class="form-row wow bounceInRight federalInformationSection">
+                                <label>Provide Federal Application or registration information<em class="required text-danger">* </em></label>
+                                <input type="text" readonly="readonly" asp-for="FedralApplicationInformation" placeholder="eg - federal data">
+                                <span asp-validation-for="FedralApplicationInformation" class="text-danger"></span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="tab--row">
+                <div class="form-style">
+                    <div class="tab--title wow bounceInUp">
+                        <h6>Authorization</h6>
+                    </div>
+                    <label>Please remember that Legal 4 Creatives cannot predict or guarantee the eventual outcome of the application. Our service covers filing of the application to registration, but does not include legal or administrative representation in the event your trademark application is challenged, refused, or opposed. If your application is challenged, refused, or opposed, additional legal fees may be incurred and a separate engagement letter will need to be executed. </label>
+                    <label>The undersigned declares that he or she believes the applicant to be the owner of the trademark sought to be registered, and that to the best of his or her knowledge and belief, no other person, firm, corporation, or association has the right to use the mark in commerce either in the identical form thereof or in such near resemblance as to be likely, when used in or on or in connection with the goods/services of such other person, to cause confusion, or to cause</label>
+                    <div class="form-row-threecol">
+                        <div class="form-row wow bounceInRight">
+                            <label>Print Name<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="PrintName" placeholder="eg - David Mark">
+                            <span asp-validation-for="PrintName" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight">
+                            <label>Signature<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="Signature" placeholder="eg - David Mark">
+                            <span asp-validation-for="Signature" class="text-danger"></span>
+                        </div>
+                        <div class="form-row wow bounceInRight input-group date" id="declareDatePicker">
+                            <label>Date<em class="required text-danger">* </em></label>
+                            <input type="text" readonly="readonly" asp-for="Date" id="declareDateValue" placeholder="eg - 02/25/2021">
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                            <span asp-validation-for="Date" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab--action tab--row  wow bounceInUp widthauto">
+                <a href="javascript:void(0)" onclick="window.close();" class="btn black btnPreview">Close</a>
+            </div>
+        </form>
+    </div>
+</div>

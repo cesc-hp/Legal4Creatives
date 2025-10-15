@@ -1,0 +1,402 @@
+﻿@model SubscriptionServicesPaymentSummaryViewModel
+@using Evince.Utility;
+@inject Microsoft.Extensions.Options.IOptionsSnapshot<StripeSettings> _stripeSettings
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var sSService = Model.SelectedServiceRecords.Select(x => x.Id).ToList();
+    var totalPrice = Model.TotalPrice;
+    var subscriptionPrice = Model.SelectedSubscriptionPrice;
+    var selectedSubscription = Model.SelectedSubscription;
+    var tPrice = Model.TotalPrice;
+    if (!string.IsNullOrEmpty(Model.SelectedSubscription))
+    {
+        tPrice = Model.TotalPrice + Model.SelectedSubscriptionPrice;
+    }
+}
+<style>
+    #snackbar {
+        visibility: hidden;
+        min-width: 250px;
+        margin-left: -125px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 2px;
+        padding: 16px;
+        position: fixed;
+        z-index: 1;
+        left: 50%;
+        bottom: 30px;
+        font-size: 17px;
+        margin-left: 0;
+        transform: translateX(-50%);
+        -webkit-transform: translateX(-50%);
+        -moz-transform: translateX(-50%);
+    }
+
+    img.powered-by {
+        width: 10%;
+        margin-bottom: 20px;
+    }
+
+    #snackbar.show {
+        visibility: visible;
+        -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    }
+
+    @@-webkit-keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 30px;
+            opacity: 1;
+        }
+    }
+
+    @@keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 30px;
+            opacity: 1;
+        }
+    }
+    .checkout--section .total {
+         margin-top: 0px; 
+         padding-top: 0px;
+         border-top: none;
+    }
+</style>
+<!--Banner starts here-->
+<div class="banner-style blackBg">
+    <div class="container">
+        <div class="banner-style-inner">
+            <h1 class="h2 wow bounceInLeft">Checkout</h1>
+            <div class="wow bounceInRight">
+                <img src="~/images/shopping-cart.png" alt="" title="">
+            </div>
+        </div>
+    </div>
+</div>
+<!--Banner End here-->
+
+
+<div class="checkout--section row--pad clearfix">
+    <div class="container">
+        <div class="checkout-left wow bounceInLeft example2">
+            <h5>Payment Info</h5>
+            <form id="subscriptionServiceForm">
+                <div class="add_card">
+                    <div class="card_number">
+
+                        <div class="field">
+                            <i class="fa fa-credit-card"></i>
+                            <div id="example2-card-number" class="input card-number-field empty"></div>
+                        </div>
+                    </div>
+                    <div class="card_expiry">
+                        <div class="field half-width">
+                            <div id="example2-card-expiry" class="input empty"></div>
+                        </div>
+                        <div class="field half-width">
+                            <div id="example2-card-cvc" class="input empty"></div>
+                        </div>
+                    </div>
+                </div>
+                <style type="text/css">
+
+                    .add_card {
+                        background-color: #fff;
+                        box-shadow: 0 0 10px #ddd;
+                        border-radius: 5px;
+                        margin-bottom: 20px;
+                        padding: 15px;
+                        float: left;
+                        width: 100%;
+                    }
+
+                        .add_card .field.half-width {
+                            float: left;
+                            width: 50%;
+                            border-left: 1px #ddd solid;
+                            padding-left: 6%;
+                        }
+
+                        .add_card .card_expiry {
+                            float: left;
+                            width: 42%;
+                        }
+
+                        .add_card .card_number {
+                            float: left;
+                            width: 56%;
+                            margin-right: 2%;
+                        }
+
+                    .error {
+                        color: red;
+                        font-size: 12px;
+                        clear: both;
+                    }
+
+                    .card_number .fa {
+                        float: left;
+                        width: 30px;
+                        font-size: 22px;
+                        color: #006a8f;
+                        margin-right: 7px;
+                        margin-top: -2px;
+                        height: 16px;
+                    }
+
+                    .card_number .card-number-field {
+                        width: calc(100% - 50px);
+                        float: left;
+                    }
+
+                    @@media screen and (max-width:767px) {
+                        .add_card {
+                            padding: 10px;
+                        }
+                    }
+                </style>
+                <div class="error" id="errordiv" role="alert"> <span class="message"></span></div>
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-sm-12 btn-center">
+                            <button class="btn btn-primary" type="submit" id="btnSubscriptionServicePayment">Confirm Payment</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="snackbar">Do not press back button OR refresh the page while the payment process is going on.</div>
+            </form>
+        </div>
+
+        <div class="checkout-right wow bounceInRight orderSM">
+            @*<partial name="_OrderSummary" />*@
+            <h5>Order Summary</h5>
+            @if (!string.IsNullOrEmpty(Model.SelectedSubscription))
+            {
+                <p class="title">Subscription Purchased</p>
+                <div class="purchase-detail">
+                    <div class="purchase-info">
+                        <div>
+                            <img src="~/images/purchaseimg.png" alt="subscription icon" title="Subscription Icon">
+                        </div>
+                        <span>@Model.SelectedSubscription</span>
+                    </div>
+                    <div class="price">
+                        $@Model.SelectedSubscriptionPrice
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="coupon-wrapper">
+                        <form method="get">
+                            <div class="form-group">
+                                <input type="text" autocomplete="off" name="coupon" id="subCoupon" placeholder="Subscription Coupon code" value="@Model.ServicePromoCode">
+                                <input type="button" id="btnSubPromoCode" name="submit" value="Apply Coupon">
+                            </div>
+                            <span id="subMessage"></span>
+                        </form>
+                    </div>
+                </div>
+            }
+            @if (Model.SelectedServiceRecords.Count > 0)
+            {
+                <p class="title">À La Carte Services</p>
+            }
+            <ul>
+                @foreach (var data in Model.SelectedServiceRecords)
+                {
+                    <li>
+                        <div><img src="~/images/docs.png" alt="" title="">@data.ServiceName</div>
+                        <span class="price">$@data.Price</span>
+                    </li>
+                }
+            </ul>
+            @if (Model.SelectedServiceRecords.Count > 0)
+            {
+                <div class="form-row">
+                    <div class="coupon-wrapper">
+                        <form method="get">
+                            <div class="form-group">
+                                <input type="text" autocomplete="off" name="coupon" id="serCoupon" placeholder="Service Coupon code" value="@Model.ServicePromoCode">
+                                <input type="button" id="btnSerPromoCode" name="submit" value="Apply Coupon">
+                            </div>
+                            <span id="serMessage"></span>
+                        </form>
+                    </div>
+                </div>
+            }
+            <div class="total" >
+                <p id="pSubDiscount" style="display:none">Subscription Discount Price</p>
+                <span class="price" style="display:none" id="spnSubDiscount">$0</span>
+                <p id="pSerDiscount" style="display:none">Service Discount Price</p>
+                <span class="price" style="display:none" id="spnSerDiscount">$0</span>
+                <p>Subtotal</p>
+                <span class="price" id="spnSubTotal">$@(Model.SelectedSubscriptionPrice + Model.TotalPrice)</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row text-center"> <img src="~/images/Powered-by-Stripe.svg" class="img-thumbnail powered-by" /></div>
+@section Scripts{
+    <script src="https://unpkg.com/sweetalert2@7.1.1/dist/sweetalert2.all.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script type="text/javascript">
+        // Prevent user from re navigating to the page after payment success
+        function preventBack() { window.history.forward(); }
+        setTimeout("preventBack()", 0);
+        window.onunload = function () { null };
+
+        var discountDetails = {};
+        var subscriptionServicePayment = {};
+        subscriptionServicePayment.StripePublishKey = '@_stripeSettings.Value.PublishableKey';
+        subscriptionServicePayment.MakeSubscriptionServicePayment = '@Url.Action("MakeSubscriptionServicePayment", "UserSubscription")';
+        subscriptionServicePayment.TotalPrice = '@totalPrice';
+        subscriptionServicePayment.SSID = @Html.Raw(Json.Serialize(sSService));
+        subscriptionServicePayment.SubPrice = '@subscriptionPrice';
+        discountDetails.ServicePrice= '@totalPrice';
+        discountDetails.SubPrice = '@subscriptionPrice';
+        discountDetails.SubDiscount = 0;
+        discountDetails.SerDiscount = 0;
+        discountDetails.SubscriptionPromoCodeId = '';
+        discountDetails.SubscriptionCouponCodeId = '';
+        subscriptionServicePayment.SubName = '@selectedSubscription';
+        discountDetails.IsSubPromoCodeApplied = false;
+        discountDetails.IsSerPromoCodeApplied = false;
+        /*Subsctiption Promo Code Start*/
+        $(document).on("click", "#btnSubPromoCode", function () {
+            fnApplySubscriptionPromoCode();
+
+        });
+        $(document).on('keypress', "#subCoupon", function (e) {
+            if (e.which == 13) {
+                fnApplySubscriptionPromoCode();
+                e.preventDefault();
+            }
+        });
+        function fnApplySubscriptionPromoCode() {
+         var subPromoCode = $("#subCoupon").val();
+            $('#pSubDiscount').hide();
+            $('#spnSubDiscount').hide();
+            $('#subMessage').html('');
+            if (subPromoCode) {
+                $.ajax({
+                    url: "/UserSubscription/ApplySubscriptionPromoCode",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        productId :'@Model.ProductId',
+                        promoCode: subPromoCode,
+                        totalPrice: "@subscriptionPrice" // in subscription service, discount will be only applied on Service ids not on Subscription price
+                    },
+                    success: function (response) {
+                        $('#subMessage').html(response.message);
+                        if (response.status) {
+                            $('#subMessage').css('color', 'green');
+                            $('#spnSubDiscount').html("$"+response.data.subscriptionDiscount);
+                            $('#pSubDiscount').show();
+                            $('#spnSubDiscount').show();
+                            if (!$('#divDiscount').hasClass('total')) {
+                                $('#divDiscount').addClass('total');
+                            }
+                            discountDetails.SubPromoCode = subPromoCode;
+                            discountDetails.SubscriptionPromoCodeId = response.data.subscriptionPromoCodeId;
+                            discountDetails.SubscriptionCouponCodeId = response.data.subscriptionCouponCodeId;
+                            discountDetails.IsSubPromoCodeApplied = true;
+                        }
+                        else
+                        {
+                            $('#subMessage').css('color','red');
+                        }
+                        discountDetails.SubDiscount = response.data.subscriptionDiscount;
+                        discountDetails.SubPrice = response.data.selectedSubscriptionPrice;
+                        var totalPayment = parseFloat(discountDetails.ServicePrice) + parseFloat(discountDetails.SubPrice);
+                        $('#spnSubTotal').html("$" + totalPayment.toFixed(2));
+                    }
+                })
+            }
+            else {
+                swal({
+                    title: "Failed",
+                    text: "Enter Subscription Promo Code",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+            }
+        }
+        /*Subsctiption Promo Code End*/
+
+        /*Services Promo Code Start*/
+        $(document).on("click", "#btnSerPromoCode", function () {
+            fnApplyServicePromoCode();
+        });
+        $(document).on('keypress', "#serCoupon", function (e) {
+            if (e.which == 13) {
+                fnApplyServicePromoCode();
+                e.preventDefault();
+            }
+        });
+
+        function fnApplyServicePromoCode() {
+         var servicePromoCode = $("#serCoupon").val();
+            $('#pSerDiscount').hide();
+            $('#spnSerDiscount').hide();
+            $('#serMessage').html('');
+            if (servicePromoCode) {
+                $.ajax({
+                    url: "/UserSubscription/ApplyServicePromoCode",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        promoCode: servicePromoCode,
+                        totalPrice: "@totalPrice" // in subscription service, discount will be only applied on Service ids not on Subscription price
+                    },
+                    success: function (response) {
+                        $('#serMessage').html(response.message);
+                        if (response.status) {
+                            $('#serMessage').css('color', 'green');
+                            $('#spnSerDiscount').html("$" + response.data.serviceDiscountPrice);
+                            $('#pSerDiscount').show();
+                            $('#spnSerDiscount').show();
+                            if (!$('#divDiscount').hasClass('total')) {
+                                $('#divDiscount').addClass('total');
+                            }
+                            discountDetails.SerPromoCode = servicePromoCode;
+                            discountDetails.IsSerPromoCodeApplied = true;
+                        }
+                        else {
+                            $('#serMessage').css('color','red');
+                        }
+
+                        discountDetails.SerDiscount = response.data.serviceDiscountPrice;
+                        discountDetails.ServicePrice = response.data.totalPrice;
+                        var totalPayment = parseFloat(discountDetails.ServicePrice) + parseFloat(discountDetails.SubPrice);
+                        $('#spnSubTotal').html("$" + totalPayment.toFixed(2));
+                    }
+                })
+            }
+            else {
+                swal({
+                    title: "Failed",
+                    text: "Enter Services Promo Code",
+                    type: "warning",
+                    confirmButtonColor: "black",
+                    confirmButtonText: "Ok",
+                });
+            }
+        }
+        /*Services Promo Code End*/
+
+    </script>
+    <script src="~/PaymentJs/subscriptionServicePayment.js"></script>
+}

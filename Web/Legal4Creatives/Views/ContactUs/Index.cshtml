@@ -1,0 +1,300 @@
+﻿@model ContactUsViewModel
+@{
+    ViewData["Title"] = "Contact Us";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<!--Banner starts here-->
+<style>
+    #snackbar {
+        visibility: hidden;
+        min-width: 250px;
+        margin-left: -125px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 2px;
+        padding: 16px;
+        position: fixed;
+        z-index: 1;
+        left: 50%;
+        bottom: 30px;
+        font-size: 17px;
+    }
+
+        #snackbar.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+    #snackbarNewsLetter {
+        visibility: hidden;
+        min-width: 250px;
+        margin-left: -125px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 2px;
+        padding: 16px;
+        position: fixed;
+        z-index: 1;
+        left: 50%;
+        bottom: 30px;
+        font-size: 17px;
+    }
+
+        #snackbarNewsLetter.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+
+    @@-webkit-keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 30px;
+            opacity: 1;
+        }
+    }
+
+    @@keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 30px;
+            opacity: 1;
+        }
+    }
+</style>
+<div class="contact--banner blackBg clearfix">
+    <div class="container">
+        <div class="left">
+            <h1 class="wow bounceInLeft">Hey! <img src="~/images/hello.png" alt="contact us" title="contact us"> <br>We are here to help. Ask us anything.</h1>
+            <div class="contact-detail">
+                <div class="wow bounceInLeft" data-wow-delay="300ms">
+                    <img src="~/images/Location.png" alt="" title="">
+                    <h6>Office</h6>
+                    <p>10061 Riverside Dr., Ste. 834<br>Toluca Lake, CA 91602</p>
+                </div>
+                <div class="wow bounceInLeft" data-wow-delay="600ms">
+                    <img src="~/images/Call.png" alt="" title="">
+                    <h6>Contact Us</h6>
+                    <p><a href="tel:833-542-7328">(833) 542-7328</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="right wow bounceInRight">
+            <form asp-controller="ContactUs" asp-action="SendContactUsMail" method="post" id="contactForm">
+                <div class="form-row">
+                    <label>Fill out this form and a team member will get back to you within 3-5 business days</label>
+                </div>
+                <div class="form-row-twocol">
+                    <div class="form-row">
+                        <label>Name<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="Name" placeholder="Enter name">
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-row">
+                        <label>Subject<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="Subject" placeholder="Enter subject">
+                        <span asp-validation-for="Subject" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row-twocol">
+                    <div class="form-row">
+                        <label>Email Address<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="Email" placeholder="Enter email address">
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone Number<em class="required text-danger">* </em></label>
+                        <input type="text" asp-for="PhoneNumber" placeholder="Enter phone number">
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label>Send Message<em class="required text-danger">* </em></label>
+                    <textarea asp-for="Message" placeholder="Type your message here"></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+                <div class="form-action">
+                    <input id="submitContactBtn" type="button" value="Send Message">
+                </div>
+                <div id="snackbar">Almost Done...!! Do not press back button OR refresh the page while the process is going on.</div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--Banner End here-->
+<!--Get In Touch Start here-->
+
+<div class="getin-touch">
+    <div class="container">
+        <div class="inner">
+            <div class="left wow bounceInLeft">
+                <h2>Get In Touch</h2>
+                <p>Legal stuff can be intimidating. Our goal is to make it as stress-free as possible. We’re here for you and we want to hear from you! Shoot us an email and a representative will get back to you shortly.</p>
+                <div class="email">
+                    <span>Write us at</span>
+                    <a href="mailto:info@legal4creatives.com">info@legal4creatives.com <i class="fas fa-arrow-up"></i></a>
+                </div>
+            </div>
+            <div class="right wow bounceInRight">
+                <img src="~/images/getintouchNew-color.jpg" class="on-hover_img" alt="Get in touch image" title="Get in touch image">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Get In Touch Start here-->
+<!--Newsletter Section Start here-->
+
+<div class="newletter--section row--pad">
+    <div class="container">
+        <div class="inner">
+            <div class="title wow bounceInLeft">
+                <img src="~/images/chat.png" alt="newsletter chat image" title="newsletter chat image">
+                <h2>Subcribe to our newsletter <br/> to get updates on new services, events and more</h2>
+            </div>
+            <div class="form wow bounceInRight">
+                <form asp-controller="ContactUs" asp-action="AddNewsLetter" method="post" id="newsLetterForm">
+                    <div class="form-row">
+                        <label>Enter Email Address<em class="required text-danger">* </em></label>
+                        <input type="text" id="newsLetterMail" name="email" placeholder="Enter email address" />
+                        <span id="email-Error" style="color:red;" class="text-danger"></span>
+                    </div>
+                    <div class="form-action">
+                        <input id="newsLetterBtn" type="button" value="">
+                    </div>
+                    <div id="snackbarNewsLetter">Almost Done...!! Do not Press Back or Refreash Page while Process Going On</div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Newsletter Section End here-->
+
+@section Scripts{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://unpkg.com/sweetalert2@7.1.1/dist/sweetalert2.all.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // set us phone number masking
+            $('#PhoneNumber').mask('(000) 000-0000');
+            // add class current to the navigation
+            $("#contactNav").addClass("current");
+
+            // prevent default form submit
+            $(window).keydown(function (event) {
+                if (event.keyCode == 13) {
+                    event.preventDefault();
+                    return false;
+                }
+            });
+
+            $(document).on("click", "#submitContactBtn", function () {
+                if ($("#contactForm").valid()) {
+                    if ($("#PhoneNumber").val().trim().length == 0) {
+                        swal("Warning!", "Please enter valid Phone number", "warning")
+                        return false;
+                    }
+                    else if ($("#Message").val().trim().length == 0){
+                         swal("Warning!", "Please enter valid Message", "warning")
+                            return false;
+                    }
+                    else {
+                              $("#submitContactBtn").attr("disabled", true);
+                    var x = document.getElementById("snackbar");
+                    x.className = "show";
+                    setTimeout(function () { x.className = x.className.replace("show", ""); }, 5000);
+                      $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("SendContactUsMail", "ContactUs")',
+                        data: {
+                            Name: $("#Name").val(),
+                            Email: $("#Email").val(),
+                            PhoneNumber: $("#PhoneNumber").val(),
+                            Message: $("#Message").val(),
+                            Subject: $("#Subject").val()
+                        },
+                        success: function (response) {
+                            if (response) {
+                                swal("Success!", "Thank you for contacting us", "success")
+                                    $("#Name").val(''),
+                                    $("#Email").val(''),
+                                    $("#PhoneNumber").val(''),
+                                    $("#Message").val('')
+                                    $("#Subject").val('')
+                                    $("#submitContactBtn").attr("disabled", false);
+                            }
+                            else {
+                                $("#submitContactBtn").attr("disabled", false);
+                                swal("Warning!", "Contact mail not send", "warning");
+                            }
+                        }
+                    });
+                    }
+                }
+            });
+
+            $("#newsLetterBtn").click(function () {
+                var emailRejex = new RegExp('^[a-zA-Z0-9]+@@([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,6}$')
+
+                if ($("#newsLetterMail").val() != "") {
+
+                    if (!emailRejex.test($("#newsLetterMail").val())) {
+                        $("#email-Error").text("Please enter a valid email address");
+                        return false;
+                    }
+                    else {
+                        // submit form
+                        $("#newsLetterBtn").attr("disabled", true);
+                        var x = document.getElementById("snackbarNewsLetter");
+                        x.className = "show";
+                        setTimeout(function () { x.className = x.className.replace("show", ""); }, 5000);
+                         $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("AddNewsLetter", "ContactUs")',
+                    data: {
+                        email: $("#newsLetterMail").val()
+                        },
+                             success: function (response) {
+                            if (response) {
+                                swal("Success!", "Thank you for contacting us", "success")
+                                $("#newsLetterMail").val('')
+                                $("#email-Error").text('');
+                                $("#newsLetterBtn").attr("disabled", false);
+                            }
+                            else {
+                                $("#email-Error").text('');
+                                $("#newsLetterBtn").attr("disabled", false);
+                                swal("Warning!", "Contact mail not send", "warning");
+                            }
+                        }
+                    });
+                    }
+                }
+                else {
+                    $("#email-Error").text("Email Address is required");
+                    return false;
+                }
+
+            });
+
+        });
+    </script>
+
+
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
